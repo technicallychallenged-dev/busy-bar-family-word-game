@@ -1,0 +1,6 @@
+{
+  "category": "games",
+  "short_description": "Offline two-team word guessing with a private clue screen and timed turns.",
+  "description": "Family Word Relay is an offline party game with 2,277 unique words in 13 categories. The clue giver describes or acts the back-screen word while teammates see the front timer and scores. Choose a duration and category, then play five rounds.",
+  "changelog": "Initial release with categorized words, fair timers and two-team scoring."
+}
