@@ -38,7 +38,7 @@ Sources:
 sourcecode:
   type: git
   location:
-    origin: https://github.com/jessepeterman/family-word-relay.git
+    origin: https://github.com/jessepeterman/busy-bar-family-word-game.git
     commit_sha: COMMIT_SHA
 category: games
 short_description: Offline two-team word guessing with a private clue screen and timed turns.

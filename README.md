@@ -1,5 +1,7 @@
 # Family Word Relay
 
+[Source repository](https://github.com/jessepeterman/busy-bar-family-word-game) · [v1.0.0 download](https://github.com/jessepeterman/busy-bar-family-word-game/releases/download/v1.0.0/io.github.jessepeterman.relay.tgz)
+
 An offline, native JavaScript party game for BUSY Bar: two teams, 2,277 unique family-friendly words, 13 categories, and a race against the clock. Describe the word without saying it, or act it out!
 
 **Back = clue giver's secret word. Front = teammates' timer and both scores.** Keep the back hidden from guessers. Nothing is sent to the internet; no accounts, analytics, or personal data.
