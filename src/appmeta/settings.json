@@ -69,7 +69,7 @@
     "countdown_sound": {
       "type": "boolean",
       "label": "Countdown sound",
-      "description": "Beeps at 10 and 5 seconds left, and at time up.",
+      "description": "Beeps at 10 seconds, every second in the last 5 seconds, and at time up.",
       "default": true
     },
     "team_1_color": {

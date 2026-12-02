@@ -88,8 +88,8 @@ function soundCheck() {
     if (s.remaining <= 10 && s.remaining > 5 && !beeped.has(10)) {
       beeped.add(10); beep('sounds/countdown_tick.snd');
     }
-    if (s.remaining <= 5 && s.remaining > 0 && !beeped.has(5)) {
-      beeped.add(5); beep('sounds/countdown_tick.snd');
+    if (s.remaining <= 5 && s.remaining > 0 && !beeped.has(s.remaining)) {
+      beeped.add(s.remaining); beep('sounds/countdown_tick.snd');
     }
   }
   if (soundOn && lastPhase === 'playing' && s.phase !== 'playing') {
