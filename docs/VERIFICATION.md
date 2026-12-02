@@ -1,3 +1,18 @@
+# Verification — 2026-12-02
+
+Recovery rechecked the interrupted working tree against remote main (4ec8fdb); none of these changes had been committed or pushed. Node 24.17.0 tests and build passed again. The recovered completed emulator stress log covers three full matches (30 turns), winner/tie, resets and clean setup exit: peak 115,096 bytes within the unchanged 131,056-byte available heap. Fresh recovery run on 2026-12-02 also completed all three matches, resets and clean exit successfully, with the same 115,096-byte peak (about 112.4 KiB).
+
+Development package SHA-256: `349240487fee890fa6d1662b42a2a3db4acbb45e99811a1f7bd09b3c54800359`. This is not the immutable release artifact.
+
+- Node 24.17.0 and pinned official @busy-app/cli 0.6.0: 30 tests pass; native package builds. Exactly 3,000 globally unique 2–12-letter entries, 13 categories; strict count/dedup tests.
+- Recovered prior opening/celebration implementation rather than replacing it. Two-second FAMILY → WORDS reveal, 1.6-second winner/tie confetti, fixed element IDs and cleanup. Animation input locks, final-frame cleanup, score/skip/clock behavior and two complete 3,000-word shuffle cycles have automated coverage.
+- Official emulator firmware 1.5.1 (API 27.16.0), normal BUSY speed, default 128 KiB heap. Naive 3,000-word full-string split caused OOM; category-at-a-time loading fixed that transient allocation, and in-place owned-array shuffling removed the duplicate bag that caused first-turn OOM. No heap limit increase.
+- Native captures in screenshots/ cover opening, winner/tie and reset. The emulator harness scripts/verify-emulator.mjs runs only on loopback, advances the emulated device wall clock (not performance clock), and checks the app remains running. It never contacts hardware.
+- Gallery: three designs, paired exact-size canvas backing stores, all seven scenes, scoring/skip-floor controls and configurable colors/lettering/placement. Node VM interaction smoke test and real HTTP route/security regression test pass. LAN HTTP returned 200; traversal returned 404; listener bound only the selected LAN interface, serving gallery/ only. Browser navigation was blocked by browser policy, so browser screenshot/visual interaction verification is not claimed. MacBook reachability awaits opening the URL on that MacBook.
+- README Wi-Fi API prerequisite and --password option confirmed from installed official CLI help. No device configuration, password collection, physical installation, catalog PR or contest acceptance performed. Existing v1.0.0 release remains unchanged.
+
+## Prior baseline (historical)
+
 # Verification — 2026-11-30
 
 - Node 24.17.0, pinned @busy-app/cli 0.6.0: `npm test` passed 15/15; `npm run build` passed.
