@@ -49,3 +49,10 @@ test('default skip costs one with zero floor, late skip cannot deduct',()=>{
 test('clock rollback fails closed instead of extending turn',()=>{
  const {game,at}=fixture();game.start();at(4000);at(2000);assert.equal(game.state.phase,'ready');assert.equal(game.answer(true),false);
 });
+
+test('full 3000-word owned deck exhausts twice without duplicates or boundary repeat',()=>{
+ const bank=Object.values(WORDS).flatMap(s=>s.split(' '));
+ const deck=makeDeck(bank,()=>0.37);let last;
+ for(let cycle=0;cycle<2;cycle++){const seen=new Set();for(let i=0;i<3000;i++){const w=deck.next();if(i===0)assert.notEqual(w,last);assert.ok(!seen.has(w));seen.add(w);last=w;}assert.equal(seen.size,3000);}
+ assert.equal(bank.length,3000);
+});

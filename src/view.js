@@ -1,3 +1,4 @@
+import { animationElements } from './animation.js';
 // Fixed element IDs avoid growing display state. Secret text is sent to one side only.
 function label(id, display, text, y, font = 'small', color = '#FFFFFFFF') {
   return { id, type: 'text', display, text: text || ' ', font, color,
@@ -7,7 +8,9 @@ export function frame(model) {
   const { game: s, setup, field, duration, category, skipPenalty = 1, wordSide } = model;
   const scoreSide = wordSide === 'back' ? 'front' : 'back';
   let title, detail, word = '', hint = '';
-  if (setup) {
+  if (model.animation) {
+    title = ''; detail = '';
+  } else if (setup) {
     title = ['TIME ' + duration + 's', category.replace(/_/g, ' ').slice(0, 13).toUpperCase(), 'SKIP ' + (skipPenalty ? '-1' : 'FREE')][field];
     detail = 'OK>NEXT START'; word = 'FAMILY RELAY'; hint = 'Wheel changes / Start plays';
   } else if (s.reset) {
@@ -29,5 +32,5 @@ export function frame(model) {
     label('score-detail', scoreSide, detail, scoreSide === 'front' ? 12 : 48),
     label('secret-word', wordSide, word, frontWord ? 8 : 34, frontWord ? 'small' : 'bold'),
     label('secret-hint', wordSide, frontWord ? ' ' : hint, frontWord ? -30 : 62)
-  ];
+  ].concat(animationElements(model.animation));
 }

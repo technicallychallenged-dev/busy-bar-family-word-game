@@ -1,9 +1,11 @@
 // Pure game rules. Inject time and randomness; never count timer callbacks.
 export function makeDeck(words, random = Math.random) {
-  let bag = [], last = '';
+  // Own the match's array: shuffle in place, retaining a cursor instead of a copy.
+  let remaining = 0, last = '';
+  const bag = words;
   return { next() {
-    if (!bag.length) {
-      bag = words.slice();
+    if (!remaining) {
+      remaining = bag.length;
       for (let i = bag.length - 1; i > 0; i--) {
         const j = Math.floor(random() * (i + 1));
         const v = bag[i]; bag[i] = bag[j]; bag[j] = v;
@@ -12,7 +14,7 @@ export function makeDeck(words, random = Math.random) {
         const v = bag[0]; bag[0] = bag[bag.length - 1]; bag[bag.length - 1] = v;
       }
     }
-    last = bag.pop(); return last;
+    last = bag[--remaining]; return last;
   }};
 }
 export function createGame(words, { duration = 30, rounds = 5, skipPenalty = 1, now = Date.now, random = Math.random } = {}) {
