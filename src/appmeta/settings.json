@@ -1,0 +1,106 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "turn_seconds": {
+      "type": "enum",
+      "label": "Turn length",
+      "description": "Seconds per turn. Set up the game from the first screen using the dial.",
+      "default": "30",
+      "options": [
+        { "value": "30", "label": "30 seconds" },
+        { "value": "45", "label": "45 seconds" },
+        { "value": "60", "label": "60 seconds" },
+        { "value": "90", "label": "90 seconds" }
+      ]
+    },
+    "word_list": {
+      "type": "enum",
+      "label": "Word list",
+      "description": "One category, or every word",
+      "default": "mixed",
+      "options": [
+        { "value": "mixed", "label": "Mixed (all words)" },
+        { "value": "animals", "label": "Animals" },
+        { "value": "small_creatures", "label": "Small creatures" },
+        { "value": "nature", "label": "Nature" },
+        { "value": "weather_space", "label": "Weather and space" },
+        { "value": "food", "label": "Food" },
+        { "value": "home", "label": "Home" },
+        { "value": "clothing", "label": "Clothing" },
+        { "value": "actions", "label": "Actions" },
+        { "value": "places_travel", "label": "Places and travel" },
+        { "value": "sports_games", "label": "Sports and games" },
+        { "value": "arts_learning", "label": "Arts and learning" },
+        { "value": "people_feelings", "label": "People and feelings" },
+        { "value": "qualities", "label": "Qualities" }
+      ]
+    },
+    "skip_penalty": {
+      "type": "boolean",
+      "label": "Skip penalty",
+      "description": "On: a skip costs 1 point. Off: skips are free.",
+      "default": true
+    },
+    "word_screen": {
+      "type": "enum",
+      "label": "Word screen",
+      "description": "Which display shows the secret word",
+      "default": "back",
+      "options": [
+        { "value": "back", "label": "Back (private clue screen)" },
+        { "value": "front", "label": "Front (back shows the clock)" }
+      ]
+    },
+    "rounds": {
+      "type": "enum",
+      "label": "Rounds",
+      "description": "Rounds per team",
+      "default": "5",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "5", "label": "5" },
+        { "value": "7", "label": "7" },
+        { "value": "10", "label": "10" }
+      ]
+    },
+    "countdown_sound": {
+      "type": "boolean",
+      "label": "Countdown sound",
+      "description": "Beeps at 10 and 5 seconds left, and at time up.",
+      "default": true
+    },
+    "team_1_color": {
+      "type": "enum",
+      "label": "Team 1 color",
+      "default": "RED",
+      "options": [
+        { "value": "RED", "label": "Red" },
+        { "value": "ORANGE", "label": "Orange" },
+        { "value": "YELLOW", "label": "Yellow" },
+        { "value": "GREEN", "label": "Green" },
+        { "value": "BLUE", "label": "Blue" },
+        { "value": "PURPLE", "label": "Purple" },
+        { "value": "PINK", "label": "Pink" },
+        { "value": "WHITE", "label": "White" }
+      ]
+    },
+    "team_2_color": {
+      "type": "enum",
+      "label": "Team 2 color",
+      "default": "BLUE",
+      "options": [
+        { "value": "RED", "label": "Red" },
+        { "value": "ORANGE", "label": "Orange" },
+        { "value": "YELLOW", "label": "Yellow" },
+        { "value": "GREEN", "label": "Green" },
+        { "value": "BLUE", "label": "Blue" },
+        { "value": "PURPLE", "label": "Purple" },
+        { "value": "PINK", "label": "Pink" },
+        { "value": "WHITE", "label": "White" }
+      ]
+    }
+  }
+}
