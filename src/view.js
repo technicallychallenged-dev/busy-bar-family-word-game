@@ -11,6 +11,7 @@ export const COLORS = [
   { name: 'WHITE', hex: '#FFFFFFFF' }
 ];
 const WHITE = '#FFFFFFFF';
+const TRANSPARENT = '#00000000';
 const SETUP_HINTS = [
   'Set up with the dial, OK next',
   'Wheel: a list, or ALL WORDS',
@@ -74,8 +75,7 @@ export function frame(model) {
     title = 'RESET GAME?'; titleColor = '#FF0000FF'; detail = 'OK YES BACK NO';
     word = 'RESET?'; hint = 'Timer runs! OK yes / Back no';
   } else if (s.phase === 'playing') {
-    detail = scoreSide === 'front' ? s.scores[0] + ' : ' + s.scores[1]
-      : 'TEAM 1 ' + s.scores[0] + ':' + s.scores[1] + ' TEAM 2';
+    detail = s.scores[0] + ' : ' + s.scores[1];
     if (scoreSide === 'back') {
       // Swapped layout: the big back screen becomes the countdown clock.
       title = String(s.remaining);
@@ -88,9 +88,9 @@ export function frame(model) {
     if (flash === 'skip') { detail = 'SKIP'; hint = 'SKIPPED'; }
   } else if (s.phase === 'countdown') {
     const n = Math.min(3, Math.max(1, s.remaining));
-    title = 'TEAM ' + (s.team + 1) + ' READY ' + n;
+    title = 'TEAM ' + (s.team + 1);
     titleColor = hexOf(teamName(s.team));
-    detail = frontWord ? 'TEAM ' + (s.team + 1) + ' UP' : 'UP!';
+    detail = String(n);
     word = String(n); hint = 'Get ready!';
   } else if (s.phase === 'finished') {
     const tie = s.scores[0] === s.scores[1];
@@ -99,8 +99,7 @@ export function frame(model) {
     // Winner flashes its team color; a tie cycles a rainbow on the RGB front.
     titleColor = tie ? COLORS[animTick % (COLORS.length - 1)].hex
       : [hexOf(teamName(winner)), WHITE][animTick % 2];
-    detail = scoreSide === 'front' ? s.scores[0] + ' : ' + s.scores[1]
-      : 'TEAM 1 ' + s.scores[0] + ':' + s.scores[1] + ' TEAM 2';
+    detail = s.scores[0] + ' : ' + s.scores[1];
     word = tie ? 'TIE GAME' : 'TEAM ' + (winner + 1) + ' WINS!';
     wordColor = tie ? WHITE : hexOf(teamName(winner));
     hint = 'Back: new game';
@@ -119,14 +118,17 @@ export function frame(model) {
   const titleId = frontWord ? 'b1' : 'f1', detailId = frontWord ? 'b2' : 'f2';
   const wordId = frontWord ? 'f1' : 'b1', hintId = frontWord ? 'f2' : 'b2';
   const barId = frontWord ? 'barb' : 'barf', wordBarId = frontWord ? 'wbarf' : 'wbarb';
+  const showScores = !setup && s && !s.reset && !flash &&
+    (s.phase === 'playing' || s.phase === 'finished');
+  const activeScoreRow = !setup && s && !s.reset && !flash && s.phase === 'playing';
   const titleY = scoreSide === 'front' ? 3
     : (bigClock ? 34 : 16);
-  const detailY = scoreSide === 'front' ? 12 : (bigClock ? 52 : 36);
+  const detailY = scoreSide === 'front' ? (activeScoreRow ? 10 : 12) : (bigClock ? 52 : 36);
   const elements = [
     label(titleId, scoreSide, title, titleY,
       scoreSide === 'front' ? 'small' : (bigClock ? 'extra_large' : 'normal'), titleColor),
     label(detailId, scoreSide, detail, detailY,
-      scoreSide === 'front' ? 'small' : 'normal', detailColor),
+      scoreSide === 'front' ? 'small' : (s && s.phase === 'countdown' ? 'large' : 'normal'), detailColor),
     label(wordId, effWordSide, word, frontWord ? 8 : 40, frontWord ? 'small' : wordFont(word), wordColor,
       !frontWord && word.length > 12 ? { width: 160, scroll_rate: 600, scroll_start_delay: 800, scroll_repeat_delay: 1500 }
         : (setup && COLOR_FIELDS.includes(field) ? { x: 58, align: 'mid_left' } : undefined)),
@@ -134,12 +136,32 @@ export function frame(model) {
   ];
   // Team names replace the old square markers. Separate front elements let
   // each name keep its team's color while the score stays centered between them.
-  const showTeamNames = !setup && s && !s.reset && scoreSide === 'front' &&
-    ((flash === 'go' && s.phase === 'ready') || (!flash &&
-      (s.phase === 'playing' || s.phase === 'finished')));
+  const showFrontTeamNames = !setup && s && !s.reset && scoreSide === 'front' &&
+    ((flash === 'go' && s.phase === 'ready') || (showScores));
+  const showBackTeamNames = !setup && s && !s.reset && scoreSide === 'back' && showScores;
   elements.push(
-    label('f3', 'front', showTeamNames ? 'TEAM 1' : ' ', 12, 'small', hexOf(teamName(0)), { x: 12 }),
-    label('f4', 'front', showTeamNames ? 'TEAM 2' : ' ', 12, 'small', hexOf(teamName(1)), { x: 60 })
+    label('f3', 'front', showFrontTeamNames ? 'TEAM 1' : ' ', activeScoreRow ? 10 : 12,
+      'small', hexOf(teamName(0)), { x: 12 }),
+    label('f4', 'front', showFrontTeamNames ? 'TEAM 2' : ' ', activeScoreRow ? 10 : 12,
+      'small', hexOf(teamName(1)), { x: 60 }),
+    label('b3', 'back', showBackTeamNames ? 'TEAM 1' : ' ', detailY, 'normal', WHITE, { x: 41 }),
+    label('b4', 'back', showBackTeamNames ? 'TEAM 2' : ' ', detailY, 'normal', WHITE, { x: 119 })
+  );
+  // Text elements do not expose underline styling, so draw a one-pixel rule
+  // beneath the active team label on whichever screen carries the score row.
+  const underlineFront = activeScoreRow && scoreSide === 'front';
+  const underlineBack = activeScoreRow && scoreSide === 'back';
+  elements.push(
+    { id: 'uf', type: 'rectangle', display: 'front',
+      x: underlineFront ? (s.team === 0 ? 0 : 48) : 0,
+      y: underlineFront ? 15 : 0, width: underlineFront ? 24 : 1, height: 1,
+      fill: 'solid', border_width: 0,
+      fill_colors: [underlineFront ? hexOf(teamName(s.team)) : TRANSPARENT] },
+    { id: 'ub', type: 'rectangle', display: 'back',
+      x: underlineBack ? (s.team === 0 ? 23 : 101) : 0,
+      y: underlineBack ? detailY + 10 : 0, width: underlineBack ? 36 : 1, height: 1,
+      fill: 'solid', border_width: 0,
+      fill_colors: [underlineBack ? WHITE : TRANSPARENT] }
   );
   // Time bars behind the text on BOTH sides: the guessers watch the score side,
   // the clue giver watches the word side. Full-height dim fill on the RGB front,
