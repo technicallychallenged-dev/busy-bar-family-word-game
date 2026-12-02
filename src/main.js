@@ -75,24 +75,25 @@ function model() {
     colors: [COLORS[colorIndex[0]].name, COLORS[colorIndex[1]].name], flash, animTick, setupHint };
 }
 // Countdown beeps (stock sounds): ticks at 10 and 5 seconds, finish at time-up.
-function beep(stockPath) {
+function beep(path) {
   fetch('http://localhost/api/audio/play', { method: 'POST',
-    body: JSON.stringify({ application_name: manifest.id, stock_path: stockPath }) })
-    .catch(() => {});
+    body: JSON.stringify({ application_name: manifest.id, path }) }).then(response => {
+      if (!response.ok) throw new Error('Audio HTTP ' + response.status);
+    }).catch(error => console.error('family-word-game: ' + String(error) + ' for ' + path));
 }
 function soundCheck() {
   if (!game || setup) return;
   const s = game.state;
   if (soundOn && s.phase === 'playing') {
     if (s.remaining <= 10 && s.remaining > 5 && !beeped.has(10)) {
-      beeped.add(10); beep('busy/sounds/countdown_tick.snd');
+      beeped.add(10); beep('sounds/countdown_tick.snd');
     }
     if (s.remaining <= 5 && s.remaining > 0 && !beeped.has(5)) {
-      beeped.add(5); beep('busy/sounds/countdown_tick.snd');
+      beeped.add(5); beep('sounds/countdown_tick.snd');
     }
   }
   if (soundOn && lastPhase === 'playing' && s.phase !== 'playing') {
-    beep('busy/sounds/countdown_finish.snd');
+    beep('sounds/countdown_finish.snd');
   }
   if (s.phase !== 'playing' && s.phase !== 'countdown') beeped.clear();
   lastPhase = s.phase;

@@ -76,13 +76,7 @@ export function frame(model) {
     word = 'RESET?'; hint = 'Timer runs! OK yes / Back no';
   } else if (s.phase === 'playing') {
     detail = s.scores[0] + ' : ' + s.scores[1];
-    if (scoreSide === 'back') {
-      // Swapped layout: the big back screen becomes the countdown clock.
-      title = String(s.remaining);
-    } else {
-      title = 'TEAM ' + (s.team + 1) + ' ' + s.remaining + 's RD' + s.round;
-      titleColor = hexOf(teamName(s.team));
-    }
+    title = String(s.remaining);
     word = s.word.toUpperCase(); hint = 'OK/Start +1 / Back skip';
     if (flash === 'correct') { detail = '+1!'; hint = 'NICE!'; }
     if (flash === 'skip') { detail = 'SKIP'; hint = 'SKIPPED'; }
