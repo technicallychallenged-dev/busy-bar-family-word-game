@@ -88,7 +88,6 @@ export function frame(model) {
     if (scoreSide === 'back') {
       // Swapped layout: the big back screen becomes the countdown clock.
       title = String(s.remaining);
-      detail = detail + ' ROUND ' + s.round + ' OF ' + rounds;
     } else {
       title = s.remaining + 's RD' + s.round; // team dot drawn separately (tdf)
     }
@@ -112,9 +111,12 @@ export function frame(model) {
     wordColor = tie ? WHITE : hexOf(teamName(winner));
     hint = 'Back: new game';
   } else {
-    title = frontWord ? 'PASS TO ' + teamName(s.team) : 'PASS TO';
+    title = 'PASS TO TEAM ' + (s.team + 1);
     titleColor = hexOf(teamName(s.team));
-    detail = 'PRESS START'; word = teamName(s.team) + ' TEAM'; hint = 'Round ' + s.round + ' - pass the bar';
+    detail = 'PRESS START';
+    word = frontWord ? title : teamName(s.team) + ' TEAM';
+    if (frontWord) wordColor = hexOf(teamName(s.team));
+    hint = 'Round ' + s.round + ' - pass the bar';
   }
   const bigClock = !setup && !flash && s && !s.reset && s.phase === 'playing' && scoreSide === 'back';
   // Element ids are bound to a display at first draw and can never move (HTTP 400),
@@ -127,16 +129,23 @@ export function frame(model) {
   // Bullet rows share a fixed left edge: text must not be centered independently
   // from the dot, or the two appear to drift apart as the title changes.
   const bullet = (setup && COLOR_FIELDS.includes(field)) || (!setup && s && !s.reset && scoreSide === 'front' &&
-    flash !== 'go' && (s.phase === 'playing' || s.phase === 'countdown' || s.phase === 'ready' ||
+    flash !== 'go' && (s.phase === 'playing' || s.phase === 'countdown' ||
     (s.phase === 'finished' && s.scores[0] !== s.scores[1])));
-  const passDot = !setup && s && !s.reset && scoreSide === 'front' && s.phase === 'ready' &&
-    !(flash === 'go');
-  const bulletExtra = passDot ? { x: 5, align: 'top_left', y: 3 }
-    : bullet && scoreSide === 'front' ? { x: 14, align: 'top_left', y: 3 } : undefined;
+  // Center the whole dot + title row, rather than pinning the dot to the left
+  // edge and centering (or left-aligning) the title separately.
+  const bulletDotX = bullet && scoreSide === 'front'
+    ? Math.max(1, Math.round((72 - (6 + 3 + title.length * 4)) / 2)) : 5;
+  // Center-aligned front text clips at y=0, so keep it at y=3. Left-aligned
+  // dot/title rows render fully at y=0 and need the extra room above line two.
+  const titleY = scoreSide === 'front' ? (bullet ? 0 : 3)
+    : (bigClock ? 34 : 16);
+  const detailY = scoreSide === 'front' ? 12 : (bigClock ? 52 : 36);
+  const bulletExtra = bullet && scoreSide === 'front'
+    ? { x: bulletDotX + 9, align: 'top_left', y: titleY } : undefined;
   const elements = [
-    label(titleId, scoreSide, title, scoreSide === 'front' ? 3 : (bigClock ? 34 : 16),
+    label(titleId, scoreSide, title, titleY,
       scoreSide === 'front' ? 'small' : (bigClock ? 'extra_large' : 'normal'), titleColor, bulletExtra),
-    label(detailId, scoreSide, detail, scoreSide === 'front' ? 12 : (bigClock ? 66 : 36),
+    label(detailId, scoreSide, detail, detailY,
       scoreSide === 'front' ? 'small' : 'normal', detailColor),
     label(wordId, effWordSide, word, frontWord ? 8 : 40, frontWord ? 'small' : wordFont(word), wordColor,
       !frontWord && word.length > 12 ? { width: 160, scroll_rate: 600, scroll_start_delay: 800, scroll_repeat_delay: 1500 }
@@ -174,9 +183,9 @@ export function frame(model) {
   const scoreText = s ? s.scores[0] + ' : ' + s.scores[1] : '0 : 0';
   const showScores = !setup && s && !s.reset && !flash &&
     (s.phase === 'playing' || s.phase === 'finished');
-  const CW = 6, center = scoreSide === 'front' ? 36 : 80;
+  const CW = scoreSide === 'front' ? 6 : 8, center = scoreSide === 'front' ? 36 : 80;
   const size = scoreSide === 'front' ? 6 : 8, gap = scoreSide === 'front' ? 5 : 4;
-  const dy = scoreSide === 'front' ? 10 : (bigClock ? 62 : 32);
+  const dy = scoreSide === 'front' ? 10 : (bigClock ? detailY - 3 : 32);
   let d1x, d2x;
   if (scoreSide === 'front') {
     const half = Math.round(scoreText.length * CW / 2);
@@ -191,8 +200,8 @@ export function frame(model) {
   // none can get stuck on screen.
   if (setup && COLOR_FIELDS.includes(field)) {
     const team = field - 5;
-    elements.push(dot('d1f', 'front', 5, 5, 4, team === 0 ? 'fill' : 'hide', hexOf(teamName(0))));
-    elements.push(dot('d2f', 'front', 5, 5, 4, team === 1 ? 'fill' : 'hide', hexOf(teamName(1))));
+    elements.push(dot('d1f', 'front', bulletDotX, 5, 4, team === 0 ? 'fill' : 'hide', hexOf(teamName(0))));
+    elements.push(dot('d2f', 'front', bulletDotX, 5, 4, team === 1 ? 'fill' : 'hide', hexOf(teamName(1))));
     elements.push(dot('d1b', 'back', 44, 36, 8, team === 0 ? 'fill' : 'hide', WHITE));
     elements.push(dot('d2b', 'back', 44, 36, 8, team === 1 ? 'outline' : 'hide', WHITE));
     elements.push(dot('tdf', 'front', 0, 0, 6, 'hide', CLEAR));
@@ -203,11 +212,11 @@ export function frame(model) {
   let td = null;
   if (!setup && s && !s.reset && frontDots && flash !== 'go') {
     if (s.phase === 'playing' || s.phase === 'countdown')
-      td = { hex: hexOf(teamName(s.team)), x: 5, y: 5 };
+      td = { hex: hexOf(teamName(s.team)), x: bullet ? bulletDotX : 5, y: 5 };
     else if (s.phase === 'ready')
-      td = { hex: hexOf(teamName(s.team)), x: passDot ? 43 : 5, y: 5 };
+      td = null;
     else if (s.phase === 'finished' && s.scores[0] !== s.scores[1])
-      td = { hex: hexOf(teamName(s.scores[0] > s.scores[1] ? 0 : 1)), x: 5, y: 5 };
+      td = { hex: hexOf(teamName(s.scores[0] > s.scores[1] ? 0 : 1)), x: bullet ? bulletDotX : 5, y: 5 };
   }
   elements.push(dot('tdf', 'front', td ? td.x : 0, td ? td.y : 0, 6, td ? 'fill' : 'hide', td ? td.hex : CLEAR));
   // During the GET READY splash the score dots flank the VS text.
