@@ -33,7 +33,8 @@
         { "value": "sports_games", "label": "Sports and games" },
         { "value": "arts_learning", "label": "Arts and learning" },
         { "value": "people_feelings", "label": "People and feelings" },
-        { "value": "qualities", "label": "Qualities" }
+        { "value": "qualities", "label": "Qualities" },
+        { "value": "young_kids", "label": "Young kids (391 words)" }
       ]
     },
     "skip_penalty": {
@@ -69,7 +70,7 @@
     "countdown_sound": {
       "type": "boolean",
       "label": "Countdown sound",
-      "description": "Beeps at 10 seconds, every second in the last 5 seconds, and at time up.",
+      "description": "Beeps during the 3-2-1 start, at 10 seconds, each of the last 5 seconds, and at time up.",
       "default": true
     },
     "team_1_color": {

@@ -27,7 +27,7 @@ Sources:
 - [ ] Review AI-assisted code and word selection; confirm MIT licensing.
 - [ ] Play on hardware if available (official emulator testing is accepted).
 - [ ] Pin the final public 40-character commit in the manifest below.
-- [ ] Fork catalog; add ONLY applications/jessepeterman.family-word-game/manifest.yml.
+- [ ] Fork catalog; add ONLY applications/io.github.jessepeterman.wordgame/manifest.yml.
 - [ ] Fill official PR template, including accurate AI disclosure and authorship; human decides legal/contest checkboxes.
 - [ ] Open PR before December 7 23:59 UTC; allow review time before December 10 publication cutoff.
 
@@ -43,11 +43,11 @@ sourcecode:
 category: games
 short_description: Offline two-team word guessing with a private clue screen and timed turns.
 description: |
-  Family Word Game is an offline party game with 2,277 unique words in 13 categories.
+  Family Word Game is an offline party game with 3,562 globally unique words in 14 categories, including a 391-word early-reader list.
   The clue giver describes or acts the secret word while teammates see the timer and
   scores; screens can be swapped. Choose a duration, rounds, word list, skip penalty
   and team colors, then play.
-changelog: Initial release with categorized words, fair timers, color teams, screen swap, configurable rounds and two-team scoring.
+changelog: First release.
 screenshots:
   - screenshots/play-front.png
 back_screenshots:
@@ -59,11 +59,11 @@ back_screenshots:
 Title: Add Family Word Game (Games)
 
 Native offline two-team word guessing for BUSY Bar. Clue giver sees the secret word;
-guessers see only the timer/scores (screens optionally swapped). 2,277 original curated
-words, 13 categories, configurable duration and rounds, color team names, countdown,
+guessers see only the timer/scores (screens optionally swapped). 3,562 original curated
+words in 14 categories, including Young Kids, configurable duration and rounds, color team names, countdown,
 configurable Free/-1 Back skips (default -1), Start/OK correct, explicit handoff and
 protected reset.
-Tested with deterministic clock/RNG tests and official firmware-WASM emulator.
+Tested with 33 Node tests and the official firmware-WASM emulator.
 AI assisted code and vocabulary; original project licensed MIT. No personal data
 or external network access. Attach the repository screenshot links and final SHA.
 Copy answers into the current official PR template; leave legal choices to the human.

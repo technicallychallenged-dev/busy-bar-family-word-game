@@ -5,14 +5,23 @@ import { frame, wordFont, COLORS } from '../src/view.js';
 import { WORDS } from '../src/words.js';
 const words = ['apple', 'pear', 'plum'];
 function fixture(options = {}) { let t = 0; const game = createGame(words, { now: () => t, random: () => .5, ...options }); return { game, at(n) { t = n; return game.tick(); } }; }
-test('curated deck has at least 1000 unique readable words', () => {
+test('curated deck has at least 3000 unique readable words and a beginner list', () => {
  const all = Object.values(WORDS).flatMap(s => s.split(' '));
- assert.ok(all.length >= 1000); assert.equal(new Set(all).size, all.length);
+ assert.ok(all.length >= 3000); assert.equal(new Set(all).size, all.length);
+ assert.equal(Object.keys(WORDS).length,14);
  all.forEach(w => assert.match(w, /^[a-z]{2,12}$/));
+ const youngKids=WORDS.young_kids.split(' ');
+ assert.equal(youngKids.length,391);
+ assert.ok(youngKids.includes('cat') && youngKids.includes('apple') && youngKids.includes('bed'));
+ assert.ok(!youngKids.includes('kingfisher'));
 });
 test('no repeats until exhausted, including cycle boundary', () => {
  const d = makeDeck(words, () => .5); let last;
  for(let i=0;i<20;i++) { const cycle = [d.next(),d.next(),d.next()]; assert.equal(new Set(cycle).size,3); assert.notEqual(cycle[0],last); last=cycle[2]; }
+});
+test('packed word bank avoids duplicates across cycles without splitting the bank',()=>{
+ const d=makeDeck('apple pear plum',()=>.5);let last;
+ for(let i=0;i<20;i++) { const cycle=[d.next(),d.next(),d.next()];assert.equal(new Set(cycle).size,3);assert.notEqual(cycle[0],last);last=cycle[2]; }
 });
 test('countdown hides word and ignores scoring', () => {
  const {game,at}=fixture(); game.start(); assert.equal(game.state.word,''); assert.equal(game.answer(true),false);
@@ -63,49 +72,38 @@ test('frames render for every setup field, phase and orientation',()=>{
  const names=COLORS.map(c=>c.name);
  for(const wordSide of ['front','back']) for(let field=0;field<8;field++) {
   const els=frame({setup:true,field,duration:30,category:'mixed',skipPenalty:1,rounds:5,wordSide,colors:names});
-  assert.equal(els.length,9);els.forEach(e=>assert.ok(e.id.length));
+  assert.equal(els.length,10);els.forEach(e=>assert.ok(e.id.length));
  }
  const {game,at}=fixture();game.start();
  for(const t of [0,1500,3000,4000]) { at(t);
   for(const flash of [null,'correct','skip','go']) {
    const els=frame({game:game.state,setup:false,wordSide:'back',colors:names,flash});
-   assert.equal(els.length,11);els.forEach(e=>assert.ok(e.id.length));
+   assert.equal(els.length,12);els.forEach(e=>assert.ok(e.id.length));
   }
  }
 });
-test('color picker dots never get stuck after leaving the color fields',()=>{
+test('team names use their colors and active team is underlined on either score screen',()=>{
  const names=['GREEN','PINK'];
- const onColor=frame({setup:true,field:5,duration:30,category:'mixed',colors:names});
- assert.equal(onColor.find(e=>e.id==='d1b').fill_colors[0],'#FFFFFFFF'); // visible on field 5
  for(const wordSide of ['back','front']) {
-  const off=frame({setup:true,field:0,duration:30,category:'mixed',wordSide,colors:names});
-  assert.equal(off.find(e=>e.id==='d1b').fill_colors[0],'#00000000');
-  assert.equal(off.find(e=>e.id==='d2b').border_color,'#00000000');
+  const {game,at}=fixture();game.start();at(3000);
+  const els=frame({game:game.state,setup:false,wordSide,colors:names});
+  assert.ok(!els.some(e=>/^d[12]|^td/.test(e.id)), 'team marker squares are absent');
+  if(wordSide==='back') {
+   assert.equal(els.find(e=>e.id==='f3').text,'TEAM 1');
+   assert.equal(els.find(e=>e.id==='f3').color,'#00FF00FF');
+   assert.equal(els.find(e=>e.id==='uf').y,15);
+   assert.equal(els.find(e=>e.id==='uf').fill_colors[0],'#00FF00FF');
+  } else {
+   assert.equal(els.find(e=>e.id==='b3').text,'TEAM 1');
+   assert.equal(els.find(e=>e.id==='b3').color,'#FFFFFFFF');
+   assert.equal(els.find(e=>e.id==='ub').y,62);
+   assert.equal(els.find(e=>e.id==='ub').fill_colors[0],'#FFFFFFFF');
+  }
+  at(33000);
+  const pass=frame({game:game.state,setup:false,wordSide,colors:names});
+  const underline=pass.find(e=>e.id===(wordSide==='back'?'uf':'ub'));
+  assert.equal(underline.fill_colors[0],'#00000000');
  }
- // and they stay hidden through a whole default-mode match
- const {game,at}=fixture();game.start();
- for(const t of [0,3000,33000]) { at(t);
-  const els=frame({game:game.state,setup:false,wordSide:'back',colors:names});
-  assert.equal(els.find(e=>e.id==='d1b').fill_colors[0],'#00000000');
- }
-});
-test('score dots follow team colors and hide outside play',()=>{
- const names=['RED','BLUE'];
- const {game,at}=fixture();game.start();at(3000);
- let els=frame({game:game.state,setup:false,wordSide:'back',colors:names});
- const d1=els.find(e=>e.id==='d1f'), d2=els.find(e=>e.id==='d2f');
- assert.equal(d1.display,'front');
- assert.equal(d1.fill_colors[0],'#FF0000FF');
- assert.equal(d2.fill_colors[0],'#00A0FFFF');
- assert.ok(d1.x < d2.x);
- at(33000); els=frame({game:game.state,setup:false,wordSide:'back',colors:names});
- assert.equal(els.find(e=>e.id==='d1f').fill_colors[0],'#00000000');
- // Swapped screens: team 2's dot is an outline ring on the monochrome back.
- const g2=fixture();g2.game.start();g2.at(3000);
- els=frame({game:g2.game.state,setup:false,wordSide:'front',colors:names});
- const b2=els.find(e=>e.id==='d2b');
- assert.equal(b2.display,'back');assert.equal(b2.fill,'none');assert.equal(b2.border_color,'#FFFFFFFF');
- assert.equal(els.find(e=>e.id==='d1b').fill,'solid');
 });
 test('setup edits stay on the back even when play screens are swapped',()=>{
  for(let field=0;field<7;field++) {
@@ -115,33 +113,16 @@ test('setup edits stay on the back even when play screens are swapped',()=>{
   assert.equal(els.find(e=>e.id==='f1').display,'front');
  }
 });
-test('setup color fields show team dots instead of name abbreviations',()=>{
+test('setup color fields show full team names in the selected color',()=>{
  const els=frame({setup:true,field:5,duration:30,category:'mixed',colors:['GREEN','PINK']});
  assert.equal(els.find(e=>e.id==='f1').text,'TEAM 1');
  assert.equal(els.find(e=>e.id==='b2').text,'GREEN'); // full name in the back hint
- const d=els.find(e=>e.id==='d1f');
- assert.equal(d.display,'front');assert.equal(d.fill_colors[0],'#00FF00FF');
- assert.equal(els.find(e=>e.id==='d2f').fill_colors[0],'#00000000'); // other dot hidden
+ assert.equal(els.find(e=>e.id==='f1').color,'#00FF00FF');
+ assert.ok(!els.some(e=>/^d[12]/.test(e.id)));
  const els2=frame({setup:true,field:6,duration:30,category:'mixed',colors:['GREEN','PINK']});
  assert.equal(els2.find(e=>e.id==='f1').text,'TEAM 2');
  assert.equal(els2.find(e=>e.id==='b2').text,'PINK');
- assert.equal(els2.find(e=>e.id==='d2f').fill_colors[0],'#FF00AAFF');
- assert.equal(els2.find(e=>e.id==='d1f').fill_colors[0],'#00000000');
- assert.equal(els2.find(e=>e.id==='d2b').fill,'none'); // outline ring on the mono back
-});
-test('inline team dot replaces abbreviations on the front score side',()=>{
- const names=['GREEN','PINK'];
- const {game,at}=fixture();game.start();
- const td=()=>frame({game:game.state,setup:false,wordSide:'back',colors:names}).find(e=>e.id==='tdf');
- at(0); assert.equal(td().fill_colors[0],'#00FF00FF'); // countdown
- at(3000); assert.equal(td().fill_colors[0],'#00FF00FF'); // playing
- at(33000); assert.equal(td().fill_colors[0],'#FF00AAFF'); // pass screen, team 2 up
- assert.equal(frame({game:game.state,setup:false,wordSide:'front',colors:names})
-  .find(e=>e.id==='tdf').fill_colors[0],'#00000000'); // hidden when score side is back
- // Pass and playing titles carry no abbreviations
- const pass=frame({game:game.state,setup:false,wordSide:'back',colors:names});
- assert.equal(pass.find(e=>e.id==='f1').text,'PASS TO');
- assert.equal(pass.find(e=>e.id==='b1').text,'PINK TEAM');
+ assert.equal(els2.find(e=>e.id==='f1').color,'#FF00AAFF');
 });
 test('element ids never change display when screens swap',()=>{
  // The firmware rejects moving an element id between displays (HTTP 400).

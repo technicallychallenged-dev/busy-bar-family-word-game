@@ -1,9 +1,17 @@
 // Pure game rules. Inject time and randomness; never count timer callbacks.
 export function makeDeck(words, random = Math.random) {
-  let bag = [], last = '';
+  const packed = typeof words === 'string';
+  let starts, count;
+  if (packed) {
+    starts = [];
+    for (let i = 0; i < words.length; i++) if (i === 0 || words.charCodeAt(i - 1) === 32) starts.push(i);
+    count = starts.length;
+  } else count = words.length;
+  let bag = [], last = -1;
   return { next() {
     if (!bag.length) {
-      bag = words.slice();
+      bag = new Array(count);
+      for (let i = 0; i < count; i++) bag[i] = i;
       for (let i = bag.length - 1; i > 0; i--) {
         const j = Math.floor(random() * (i + 1));
         const v = bag[i]; bag[i] = bag[j]; bag[j] = v;
@@ -12,7 +20,10 @@ export function makeDeck(words, random = Math.random) {
         const v = bag[0]; bag[0] = bag[bag.length - 1]; bag[bag.length - 1] = v;
       }
     }
-    last = bag.pop(); return last;
+    last = bag.pop();
+    if (!packed) return words[last];
+    const start = starts[last], end = last + 1 < count ? starts[last + 1] - 1 : words.length;
+    return words.slice(start, end);
   }};
 }
 export function createGame(words, { duration = 30, rounds = 5, skipPenalty = 1, now = Date.now, random = Math.random } = {}) {

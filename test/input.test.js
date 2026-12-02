@@ -15,7 +15,7 @@ async function harness(extra={}) {
  const send=async(key,action='short',delta)=>{input({key,action,delta});await flush();};
  await flush();return {send,at:n=>{t=n;},get:exp=>vm.runInContext(exp,context)};
 }
-test('device settings seed setup and in-game choices save back',async()=>{
+test('device settings seed setup without trying unsupported settings writes',async()=>{
  const saved=[];
  const h=await harness({Settings:{
   load:async()=>({values:{turn_seconds:'60',word_list:'animals',skip_penalty:false,word_screen:'front',rounds:'3',team_1_color:'GREEN',team_2_color:'PINK'}}),
@@ -28,9 +28,7 @@ test('device settings seed setup and in-game choices save back',async()=>{
  assert.equal(h.get("COLORS[colorIndex[0]].name"),'GREEN');
  assert.equal(h.get("COLORS[colorIndex[1]].name"),'PINK');
  await h.send('start');
- assert.equal(saved.length,1);
- assert.deepEqual(JSON.parse(JSON.stringify(saved[0])),{turn_seconds:'60',word_list:'animals',skip_penalty:false,
-  word_screen:'front',rounds:'3',team_1_color:'GREEN',team_2_color:'PINK'});
+ assert.equal(saved.length,0);
 });
 test('conflicting stored team colors fall back safely',async()=>{
  const h=await harness({Settings:{load:async()=>({team_1_color:'RED',team_2_color:'RED'}),save:async()=>{}}});
@@ -44,6 +42,13 @@ test('settings load over HTTP when the Settings global is absent',async()=>{
  assert.equal(h.get('durations[durationIndex]'),90);
  assert.equal(h.get("COLORS[colorIndex[0]].name"),'YELLOW');
  assert.equal(h.get("COLORS[colorIndex[1]].name"),'GREEN');
+});
+test('young kids list can be selected in setup and has a clear label',async()=>{
+ const h=await harness();
+ await h.send('ok'); // word list field
+ for(let i=0;i<14;i++) await h.send('encoder','clockwise',1);
+ assert.equal(h.get('categories[categoryIndex]'),'young_kids');
+ assert.equal(h.get("frame(model()).find(e=>e.id==='f1').text"),'WORDS KIDS');
 });
 test('Back at setup only hints at the firmware quit gesture and stays alive',async()=>{
  const h=await harness();
@@ -94,21 +99,22 @@ test('setup cycles all eight fields and configures rounds and screens',async()=>
  await h.send('start');
  assert.equal(h.get("frame(model()).find(e=>e.id===secretId(wordSide)).display"),'front');
 });
-test('countdown beeps at 10 and 5 seconds and at time-up',async()=>{
+test('beeps through ready countdown, final five seconds, and time-up',async()=>{
  const audio=[];
  const h=await harness({fetch:async(url,opts)=>{
-  if(String(url).includes('audio/play'))audio.push(JSON.parse(opts.body).stock_path);
+  if(String(url).includes('audio/play'))audio.push(JSON.parse(opts.body).path);
   return {ok:true};}});
  await h.send('start');await h.send('start');
- h.at(21000);await h.send('encoder','clockwise',1);assert.equal(audio.length,0); // 12s left
- h.at(23000);await h.send('encoder','clockwise',1); // 10s left
- assert.deepEqual(audio,['busy/sounds/countdown_tick.snd']);
- h.at(24000);await h.send('encoder','clockwise',1);assert.equal(audio.length,1); // no repeat
- h.at(28500);await h.send('encoder','clockwise',1); // 5s left
- assert.equal(audio.length,2);
- h.at(33000);await h.send('encoder','clockwise',1); // time-up
- assert.equal(audio.length,3);
- assert.equal(audio[2],'busy/sounds/countdown_finish.snd');
+ const tick='sounds/countdown_tick.snd', finish='sounds/countdown_finish.snd';
+ assert.deepEqual(audio,[tick]); // ready 3
+ for(const [time,expected] of [[1000,[tick,tick]],[2000,[tick,tick,tick]],[3000,[tick,tick,tick]],
+  [23000,[tick,tick,tick,tick]],[28000,[tick,tick,tick,tick,tick]],[29000,[tick,tick,tick,tick,tick,tick]],
+  [30000,[tick,tick,tick,tick,tick,tick,tick]],[31000,[tick,tick,tick,tick,tick,tick,tick,tick]],
+  [32000,[tick,tick,tick,tick,tick,tick,tick,tick,tick]]]) {
+  h.at(time);await h.send('encoder','clockwise',1);assert.deepEqual(audio,expected);
+ }
+ h.at(33000);await h.send('encoder','clockwise',1);
+ assert.deepEqual(audio,[tick,tick,tick,tick,tick,tick,tick,tick,tick,finish]);
 });
 test('beeps can be disabled in setup',async()=>{
  const audio=[];

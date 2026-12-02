@@ -1,8 +1,8 @@
 # Family Word Game
 
-[Source repository](https://github.com/jessepeterman/busy-bar-family-word-game) · [v1.0.0 download](https://github.com/jessepeterman/busy-bar-family-word-game/releases/download/v1.0.0/io.github.jessepeterman.relay.tgz)
+[Source repository](https://github.com/jessepeterman/busy-bar-family-word-game)
 
-An offline, native JavaScript party game for BUSY Bar: two teams, 2,277 unique family-friendly words, 13 categories, and a race against the clock. Describe the word without saying it, or act it out!
+An offline, native JavaScript party game for BUSY Bar: two teams, 3,562 unique words across 14 categories, including a 391-word early-reader list, and a race against the clock. Describe the word without saying it, or act it out!
 
 **By default, Back = clue giver's secret word. Front = teammates' timer and both scores.** Keep the word side hidden from guessers. The screens can be swapped in setup: then the front shows the word and the big back screen shows the countdown clock. Nothing is sent to the internet; no accounts, analytics, or personal data.
 
@@ -11,8 +11,8 @@ An offline, native JavaScript party game for BUSY Bar: two teams, 2,277 unique f
 
 ## Play
 
-1. Setup: the game always opens on its setup screen; OK cycles the fields and the wheel changes the value. Fields: **TIME** (30 default, 45, 60, 90 seconds), **ALL WORDS** or one of 13 word lists, **SKIP** (-1 default, or FREE for no penalty), **SCRN** (word on BACK default, or FRONT to swap screens), **ROUNDS** (5 default; 1, 2, 3, 7 or 10), **TEAM 1 / TEAM 2** colors (RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, PINK or WHITE; the two teams can never match). The same options also appear as device app settings (apps menu / web interface) and seed this screen on launch; in-game changes write back when the firmware allows it (1.5.x firmware is read-only for apps). Press Start to create a match. Back shows how to quit (hold Back).
-2. A short GET READY! splash appears; pass the bar to the first clue giver. Press Start explicitly when everyone is ready. A three-second countdown (white text over the team's color) precedes each turn.
+1. Setup: the game always opens on its setup screen; OK cycles the fields and the wheel changes the value. Fields: **TIME** (30 default, 45, 60, 90 seconds), **ALL WORDS** or one of 14 word lists, **SKIP** (-1 default, or FREE for no penalty), **SCRN** (word on BACK default, or FRONT to swap screens), **ROUNDS** (5 default; 1, 2, 3, 7 or 10), **TEAM 1 / TEAM 2** colors (RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, PINK or WHITE; the two teams can never match). Device app settings also seed this screen on launch; choices made in setup apply to the current session. Press Start to create a match. Back shows how to quit (hold Back).
+2. A short GET READY! splash appears; pass the bar to the first clue giver. Press Start explicitly when everyone is ready. A three-second countdown (white text over the team's color) beeps 3–2–1 before each turn.
 3. The clue giver describes or acts the word. **OK or Start = correct (+1, green flash, next word); Back = skip (-1 by default, never below zero, red flash; optionally Free).** Only short presses count. Inputs wait for the new word to be displayed. Team names appear in their colors beside the scores; a dim team-colored bar drains behind **both** screens so everyone sees the time left.
 4. At time-up the secret disappears and a pass screen waits for the next team to press Start. Teams alternate for the configured number of rounds each. Rotate clue givers socially.
 5. The highest total wins; the winner's color flashes (ties cycle a rainbow). Outside active play, Back opens reset confirmation; OK confirms, Back cancels. **The timer keeps running during confirmation** so it cannot be used to gain extra thinking time. After reset, Back exits and clears the displays. Holding Back is the firmware's force-quit gesture.
@@ -32,18 +32,18 @@ npm run app:install -- --addr DEVICE_ADDRESS
 npm run app:run -- --addr DEVICE_ADDRESS
 ```
 
-The package is `dist/jessepeterman.family-word-game.tgz`. The official CLI installs it; do not upload source files as a browser app. For the [official emulator](https://github.com/busy-app/busybar-emulator), use its displayed loopback address in place of DEVICE_ADDRESS. The game remains fully offline after installation. The app id changed from `io.github.jessepeterman.relay` to `jessepeterman.family-word-game` during development (32-character id limit); uninstall any older build if it is installed.
+The package is `dist/io.github.jessepeterman.wordgame.tgz`. The official CLI installs it; do not upload source files as a browser app. For the [official emulator](https://github.com/busy-app/busybar-emulator), use its displayed loopback address in place of DEVICE_ADDRESS. The game remains fully offline after installation. The catalog-compatible app id is `io.github.jessepeterman.wordgame`; uninstall any older development build if it is installed.
 
 ## Architecture and limits
 
 - `src/game.js`: deterministic state machine and Fisher–Yates shuffle bag; injectable clock/RNG. No repeated word until the selected pool is exhausted, including across turns.
 - `src/view.js`: stable native text and rectangle elements; 72×16 RGB front (color) and 160×80 monochrome back (grayscale only). Element ids are pinned to one display each (firmware rejects ids that move), which is what makes the screen swap safe. The secret word uses extra_large/large/bold fonts by length on the back; long words scroll. Team labels use the team color on the front and white on the back; the team-colored time bar and win/skip/correct flashes live here.
-- `src/main.js`: native `listen`, timers and on-device `fetch` to `http://localhost/api/display/draw`. One display request at a time; changed elements only; delayed retries; clean exit. Device settings load once at launch and save when a match starts; a game in progress is never reset by settings.
+- `src/main.js`: native `listen`, timers and on-device `fetch` to `http://localhost/api/display/draw`. One display request at a time; changed elements only; delayed retries; clean exit. Device settings load once at launch; a game in progress is never reset by settings.
 - `src/words.js`: compact original curated vocabulary strings; [provenance](docs/WORDS.md). No runtime dependencies. Build tooling has its own licenses and is not copied into the app.
 
 Timing uses absolute deadlines, not callback counts. Late input is rejected. A detected backwards wall-clock change expires the turn conservatively; a forward jump can end it early. Avoid changing the device clock during a match. Display/API failures can temporarily leave stale pixels, but no undisplayed word is scoreable. Team colors render on the RGB front display; the monochrome back shows color names as text. Each team gets the configured number of turns; skip penalty is configurable before the match.
 
-Validated in the official firmware-WASM emulator (1.5.1, normal BUSY speed), with native input and real display captures above. Initial mixed-deck gameplay peaked near 95 KiB of the default 128 KiB heap. Physical-device testing is still recommended; no physical device has been installed or scanned.
+Validated in the official firmware-WASM emulator (1.5.1, normal BUSY speed), with native input and display captures above. Physical-device testing is also recommended.
 
 ## License and contest
 

@@ -7,6 +7,8 @@ const categories = ['mixed'].concat(Object.keys(WORDS));
 const durations = [30, 45, 60, 90];
 const roundOptions = [1, 2, 3, 5, 7, 10];
 const FIELDS = 8; // TIME, WORDS, SKIP, SCRN, ROUNDS, TEAM 1, TEAM 2, SOUND
+const TICK_SOUND = 'sounds/countdown_tick.snd';
+const FINISH_SOUND = 'sounds/countdown_finish.snd';
 let categoryIndex = 0, durationIndex = 0, wordSide = 'back', field = 0, skipPenalty = 1, roundsIndex = 3;
 let colorIndex = [0, 4]; // RED vs BLUE by default; kept distinct
 let soundOn = true;
@@ -18,7 +20,6 @@ const beeped = new Set();
 let lastPhase = '';
 
 // Device settings (src/appmeta/settings.json) seed the setup screen at launch.
-// In-game changes are written back when a match starts, so both stay in sync.
 // Never touches a game in progress: loading happens once, before setup.
 function applySettings(v) {
   const d = durations.indexOf(Number(v.turn_seconds)); if (d >= 0) durationIndex = d;
@@ -52,29 +53,13 @@ function loadSettings() {
     .then(result => { if (result) apply(result); else fallback(); })
     .catch(fallback);
 }
-function saveSettings() {
-  try {
-    if (typeof Settings === 'undefined' || !Settings.save) return;
-    Settings.save({ turn_seconds: String(durations[durationIndex]), word_list: categories[categoryIndex],
-      skip_penalty: !!skipPenalty, word_screen: wordSide, rounds: String(roundOptions[roundsIndex]),
-      countdown_sound: soundOn,
-      team_1_color: COLORS[colorIndex[0]].name, team_2_color: COLORS[colorIndex[1]].name }).catch(() => {});
-  } catch (error) { /* best effort only: firmware 1.5.x cannot persist app settings */ }
-}
-// Debounced write-back so the device settings track in-game changes when supported.
-let saveTimer;
-function queueSave() {
-  if (saveTimer !== undefined) clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { saveTimer = undefined; saveSettings(); }, 1500);
-}
-
 function model() {
   return { game: game && game.tick(), setup, field,
     duration: durations[durationIndex], category: categories[categoryIndex],
     skipPenalty, rounds: roundOptions[roundsIndex], wordSide, sound: soundOn,
     colors: [COLORS[colorIndex[0]].name, COLORS[colorIndex[1]].name], flash, animTick, setupHint };
 }
-// Countdown beeps (stock sounds): ticks at 10 and 5 seconds, finish at time-up.
+// Countdown ticks lead into each turn and repeat in its final five seconds.
 function beep(path) {
   fetch('http://localhost/api/audio/play', { method: 'POST',
     body: JSON.stringify({ application_name: manifest.id, path }) }).then(response => {
@@ -84,16 +69,21 @@ function beep(path) {
 function soundCheck() {
   if (!game || setup) return;
   const s = game.state;
+  if (soundOn && s.phase === 'countdown' && s.remaining >= 1 && s.remaining <= 3 &&
+      !beeped.has('ready-' + s.remaining)) {
+    beeped.add('ready-' + s.remaining);
+    beep(TICK_SOUND);
+  }
   if (soundOn && s.phase === 'playing') {
     if (s.remaining <= 10 && s.remaining > 5 && !beeped.has(10)) {
-      beeped.add(10); beep('sounds/countdown_tick.snd');
+      beeped.add(10); beep(TICK_SOUND);
     }
     if (s.remaining <= 5 && s.remaining > 0 && !beeped.has(s.remaining)) {
-      beeped.add(s.remaining); beep('sounds/countdown_tick.snd');
+      beeped.add(s.remaining); beep(TICK_SOUND);
     }
   }
   if (soundOn && lastPhase === 'playing' && s.phase !== 'playing') {
-    beep('sounds/countdown_finish.snd');
+    beep(FINISH_SOUND);
   }
   if (s.phase !== 'playing' && s.phase !== 'countdown') beeped.clear();
   lastPhase = s.phase;
@@ -134,11 +124,10 @@ function schedule() {
 function begin() {
   const category = categories[categoryIndex];
   const text = category === 'mixed' ? Object.keys(WORDS).map(k => WORDS[k]).join(' ') : WORDS[category];
-  game = createGame(text.split(' '), { duration: durations[durationIndex], skipPenalty,
+  game = createGame(text, { duration: durations[durationIndex], skipPenalty,
     rounds: roundOptions[roundsIndex] });
   setup = false; animTick = 0;
   beeped.clear(); lastPhase = 'ready';
-  saveSettings();
   setFlash('go', 900);
 }
 function main() {
@@ -171,9 +160,8 @@ function main() {
           do { next = (next + delta + COLORS.length) % COLORS.length; } while (next === other);
           colorIndex[team] = next;
         }
-        queueSave();
       } else if (event.action === 'short') {
-        if (event.key === 'ok') { field = (field + 1) % FIELDS; queueSave(); }
+        if (event.key === 'ok') field = (field + 1) % FIELDS;
         if (event.key === 'start') begin();
         if (event.key === 'back') {
           // No self-exit: a stopped app stays resident and relaunches as a frozen

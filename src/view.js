@@ -55,7 +55,8 @@ export function frame(model) {
   let titleColor = WHITE, detailColor = WHITE, wordColor = WHITE, hintColor = WHITE;
   if (setup) {
     title = ['TIME ' + duration + 's',
-      category === 'mixed' ? 'ALL WORDS' : 'WORDS ' + category.replace(/_/g, ' ').slice(0, 4).toUpperCase(),
+      category === 'mixed' ? 'ALL WORDS' : category === 'young_kids' ? 'WORDS KIDS'
+        : 'WORDS ' + category.replace(/_/g, ' ').slice(0, 4).toUpperCase(),
       'SKIP ' + (skipPenalty ? '-1' : 'FREE'),
       wordSide === 'back' ? 'SCRN BACK' : 'SCRN FRONT',
       'ROUNDS ' + rounds,

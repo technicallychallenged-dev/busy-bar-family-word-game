@@ -1,29 +1,32 @@
 # Word bank
 
-AI-assisted original curation of common English vocabulary for family play. Words were selected from general vocabulary, not copied from a corpus, dictionary export, or third-party game deck. Categories describe intended everyday meanings. Vocabulary includes beginner and familiar school-age words rather than a formal reading level.
+AI-assisted curation of original vocabulary for family play. The 391-word **young_kids** list focuses on familiar foods, animals, colors, household items, play, and simple actions for early readers. The other lists offer broader everyday and school-age words. “Young kids” is a practical play mode, not a formal reading-level guarantee.
 
-The project intends to use the MIT license for its code, documentation, and selection to the extent rights apply. No copyright is asserted over individual words. This statement neither claims a third-party corpus license nor replaces the project LICENSE file.
+The vocabulary was selected from general knowledge rather than copied from a corpus, dictionary export, or third-party game deck. Categories describe intended everyday meanings. No external vocabulary source or runtime dependency was used.
+
+The project uses the MIT license for code and project materials; see [LICENSE](../LICENSE). Individual ordinary words are not claimed as exclusive property.
 
 ## Format and curation
 
-The ES module src/words.js exports const WORDS, an object of space-separated strings. Entries contain lowercase ASCII letters only and at most 12 letters. Selection avoids phrases, proper names, brands, offensive language, adult content, and violent subject matter. Household objects and actions use their ordinary nonviolent meanings. No external vocabulary sources or dependencies were used.
+The ES module [src/words.js](../src/words.js) exports `WORDS`, an object of space-separated strings. Entries contain lowercase ASCII letters only and at most 12 letters. The curation avoids phrases, proper names, brands, offensive language, adult content, and violent subject matter. Household objects and actions use ordinary, nonviolent meanings. Character and count checks do not establish semantic suitability, so the lists should still be reviewed by people before play.
 
 ## Node validation
 
-Node assertions verified 10–15 categories, at least 1,100 entries, global uniqueness, and /^[a-z]{1,12}$/ for every entry. Semantic suitability was reviewed during curation; character and count checks alone do not establish semantic suitability.
+Assertions verify 14 categories, at least 3,000 entries, global uniqueness, and `/^[a-z]{1,12}$/` for every entry.
 
-- animals: 117
-- small_creatures: 112
-- nature: 127
-- weather_space: 127
-- food: 174
-- home: 180
-- clothing: 149
-- actions: 243
-- places_travel: 189
-- sports_games: 143
-- arts_learning: 216
-- people_feelings: 239
-- qualities: 261
+- animals: 184
+- small_creatures: 190
+- nature: 152
+- weather_space: 168
+- food: 216
+- home: 225
+- clothing: 171
+- actions: 483
+- places_travel: 239
+- sports_games: 189
+- arts_learning: 278
+- people_feelings: 258
+- qualities: 418
+- young_kids: 391
 
-Total: 2277 unique words in 13 categories.
+Total: 3,562 globally unique words in 14 categories.
