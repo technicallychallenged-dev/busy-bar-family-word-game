@@ -37,7 +37,7 @@ The package is `dist/io.github.jessepeterman.wordgame.tgz`. The official CLI ins
 ## Architecture and limits
 
 - `src/game.js`: deterministic state machine and Fisher–Yates shuffle bag; injectable clock/RNG. No repeated word until the selected pool is exhausted, including across turns.
-- `src/view.js`: stable native text and rectangle elements; 72×16 RGB front (color) and 160×80 monochrome back (grayscale only). Element ids are pinned to one display each (firmware rejects ids that move), which is what makes the screen swap safe. The secret word uses extra_large/large/bold fonts by length on the back; long words scroll. Team labels use the team color on the front and white on the back; the team-colored time bar and win/skip/correct flashes live here.
+- `src/view.js`: stable native text and rectangle elements; 72×16 RGB front (color) and 160×80 monochrome back (grayscale only). Element ids are pinned to one display each (firmware rejects ids that move), which is what makes the screen swap safe. The secret word uses extra_large/large/bold fonts by length on the back; long words scroll. In swapped play, the 3–2–1 countdown uses the extra_large font on the back screen. Team labels use the team color on the front and white on the back; the team-colored time bar and win/skip/correct flashes live here.
 - `src/main.js`: native `listen`, timers and on-device `fetch` to `http://localhost/api/display/draw`. One display request at a time; changed elements only; delayed retries; clean exit. Device settings load once at launch; a game in progress is never reset by settings.
 - `src/words.js`: compact original curated vocabulary strings; [provenance](docs/WORDS.md). No runtime dependencies. Build tooling has its own licenses and is not copied into the app.
 

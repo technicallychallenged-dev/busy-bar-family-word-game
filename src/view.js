@@ -123,7 +123,7 @@ export function frame(model) {
     label(titleId, scoreSide, title, titleY,
       scoreSide === 'front' ? 'small' : (bigClock ? 'extra_large' : 'normal'), titleColor),
     label(detailId, scoreSide, detail, detailY,
-      scoreSide === 'front' ? 'small' : (s && s.phase === 'countdown' ? 'large' : 'normal'), detailColor),
+      scoreSide === 'front' ? 'small' : (s && s.phase === 'countdown' ? 'extra_large' : 'normal'), detailColor),
     label(wordId, effWordSide, word, frontWord ? 8 : 40, frontWord ? 'small' : wordFont(word), wordColor,
       !frontWord && word.length > 12 ? { width: 160, scroll_rate: 600, scroll_start_delay: 800, scroll_repeat_delay: 1500 }
         : (setup && COLOR_FIELDS.includes(field) ? { x: 58, align: 'mid_left' } : undefined)),

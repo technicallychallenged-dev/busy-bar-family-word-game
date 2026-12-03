@@ -44,6 +44,14 @@ test('reset prompt blocks points but timer continues', () => {
 test('secret never appears on score side, in either orientation', () => {
  for(const wordSide of ['front','back']) { const {game,at}=fixture(); game.start(); at(3000); const elements=frame({game:game.state,setup:false,wordSide}); assert.equal(elements.filter(e=>e.text===game.state.word.toUpperCase()).length,1); assert.equal(elements.find(e=>e.text===game.state.word.toUpperCase()).display,wordSide); at(33000); assert.ok(frame({game:game.state,setup:false,wordSide}).every(e=>e.text!==game.state.word.toUpperCase())); }
 });
+test('countdown number uses the largest font on the small back display',()=>{
+ const game={phase:'countdown',team:0,round:1,scores:[0,0],word:'',remaining:3,deadline:3000,reset:false};
+ const onBack=frame({game,setup:false,wordSide:'front'});
+ assert.equal(onBack.find(e=>e.id==='b2').text,'3');
+ assert.equal(onBack.find(e=>e.id==='b2').font,'extra_large');
+ const onFront=frame({game,setup:false,wordSide:'back'});
+ assert.equal(onFront.find(e=>e.id==='f2').font,'small');
+});
 
 test('clock rollback expires rather than extends a turn', () => {
  const {game,at}=fixture(); game.start(); at(4000); at(2000);
