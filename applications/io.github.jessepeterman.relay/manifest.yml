@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/jessepeterman/busy-bar-family-word-game.git
-    commit_sha: 711f29880df3635f500343020351d61cd482972b
+    commit_sha: ec0ad6a60a9f50c58718d69b96b039e5aab6c69a
 category: games
 short_description: Offline two-team word guessing with a private clue screen and timed turns.
 description: |
@@ -20,5 +20,9 @@ changelog: |
   First Catalog publication: 3,000 words, 13 categories, configurable timed turns and skip penalties, private clues, two-team scoring, opening reveal and final confetti.
 screenshots:
   - screenshots/play-front.png
+  - screenshots/opening-words-front.png
+  - screenshots/winner-result-front.png
 back_screenshots:
   - screenshots/play-back.png
+  - screenshots/opening-words-back.png
+  - screenshots/winner-result-back.png

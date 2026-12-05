@@ -5,7 +5,7 @@ This is an app-repository review PR, **not a Catalog or contest submission**. Al
 ## Immutable source
 
 - Latest remote default branch at start: main, d50a4c798f213fbe62621ccb17a9fcec134dbec4.
-- Source/copy commit, pushed before preparing the manifest: **711f29880df3635f500343020351d61cd482972b**.
+- Current source/screenshots commit, pushed before the separate manifest update: **ec0ad6a60a9f50c58718d69b96b039e5aab6c69a**. Supersedes initial copy-only pin 711f29880df3635f500343020351d61cd482972b.
 - Origin: https://github.com/jessepeterman/busy-bar-family-word-game.git (public).
 - The later preparation commit adds only the manifest and preparation documents; it is deliberately not its own source pin. Preserve the pinned commit publicly even if the review PR is squash-merged.
 - No runtime, dependency, gallery, version or release changes. Original v1.0.0 release remains untouched.
@@ -18,14 +18,14 @@ This is an app-repository review PR, **not a Catalog or contest submission**. Al
 - Current upstream Catalog checked at **d4fbe5740c12ad95ac48b26e15262415c1298002**: CONTRIBUTING, TERMS, official PR template and JSON schema.
 - In an isolated local Catalog checkout, copied only applications/io.github.jessepeterman.relay/manifest.yml and ran python -m tools.validate_manifest: **12 checks passed**, including live category validation.
 - Upstream tools.check_package on the freshly built archive: **pass, no findings**. Upstream Markdown validation: **pass**.
-- Upstream PNG validation: play-front.png **72×16**, 175 bytes; play-back.png **160×80**, 334 bytes; front/back icons **8×8 / 11×11**. Structural checks and size limits passed.
-- Unauthenticated HTTPS requests for both screenshots, both icons, LICENSE, package.json, package-lock.json, src/main.js, src/words.js and src/appmeta/manifest.json at the exact pin returned HTTP 200 and bytes matching local files.
-- Package SHA-256 for this local build: 8fcd46eca56de416d69e96d537b5374d09f77a6751552845cf4acbdf860799fc. This is not the immutable release artifact; archive metadata can vary between builds.
+- Upstream PNG validation: three front PNGs **72×16** and three back PNGs **160×80**, including gameplay, opening WORDS and winner results; front/back icons **8×8 / 11×11**. Structural checks and size limits passed.
+- Unauthenticated HTTPS requests for all six selected screenshots, both icons, LICENSE, package.json, package-lock.json, src/main.js, src/words.js and src/appmeta/manifest.json at the exact pin returned HTTP 200 and bytes matching local files.
+- Package SHA-256 for this local build: 9f2ff993a52cc60c60bacbfd394151317a620152bf1c9feccf3f18c20a056c0d. This is not the immutable release artifact; archive metadata can vary between builds.
 - git diff --check passed. Reviewed the full diff for scope, stale counts, credential patterns and unintended files. Historical 2,277 counts remain only where explicitly describing the old baseline/retained vocabulary.
 
 ## Limits and remaining review
 
-- Existing official firmware-WASM emulator evidence (firmware 1.5.1, three matches, peak 115,096 bytes) remains in VERIFICATION.md. No new emulator/hardware test is claimed for this documentation-only change. No physical device was installed or scanned.
+- Fresh December 5 official firmware-WASM emulator run: firmware 1.5.1, three complete matches/30 turns, winner/tie/reset/exit and peak 115,096 bytes. Additional focused normal-input run visually verifies correct answers and skip (3 → 2), secret separation and handoff. All showcased frames visually inspected; see VERIFICATION.md and its committed evidence log. No physical device was installed or scanned.
 - npm audit reports **two build-tool dependency entries: one low and one high**, through @busy-app/cli and Vite; fixAvailable is false. These are development dependencies, not native runtime dependencies. No upgrade, audit fix, or dev server exposure was introduced. Review separately; this is not a claim of a clean security scan.
 - The local validators do not replace upstream CI, latest-firmware compatibility review, moderation, authorship checks, or Anthropic/code scanning. No upstream PR or remote CI was triggered for the Catalog.
 - Human must verify eligibility, ownership/content rights, full AI-generated disclosure, testing/screenshot declarations, author terms and optional contest opt-in before opening an upstream PR. Hardware is optional under the rules.
