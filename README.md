@@ -11,8 +11,8 @@ An offline, native JavaScript party game for BUSY Bar: two teams, 3,562 unique w
 
 ## Play
 
-1. Setup: the game always opens on its setup screen; OK cycles the fields and the wheel changes the value. Fields: **TIME** (30 default, 45, 60, 90 seconds), **ALL WORDS** or one of 14 word lists, **SKIP** (-1 default, or FREE for no penalty), **SCRN** (word on BACK default, or FRONT to swap screens), **ROUNDS** (5 default; 1, 2, 3, 7 or 10), **TEAM 1 / TEAM 2** colors (RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, PINK or WHITE; the two teams can never match). Device app settings also seed this screen on launch; choices made in setup apply to the current session. Press Start to create a match. Back shows how to quit (hold Back).
-2. A short GET READY! splash appears; pass the bar to the first clue giver. Press Start explicitly when everyone is ready. A three-second countdown (white text over the team's color) beeps 3–2–1 before each turn.
+1. Setup: the game always opens on its setup screen; OK cycles the fields and the wheel changes the value. Fields: **TIME** (30 default, 45, 60, 90 seconds), **ALL WORDS** or one of 14 word lists, **SKIP** (-1 default, or FREE for no penalty), **SCRN** (word on BACK default, or FRONT to swap screens), **ROUNDS** (5 default; 1, 2, 3, 5, 7 or 10), **TEAM 1 / TEAM 2** colors (RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, PINK or WHITE; RED vs BLUE by default, and the two teams can never match), and **SOUND** (on by default). Device app settings also seed this screen on launch; choices made in setup apply to the current session. Press Start to create a match. Back shows how to quit (hold Back).
+2. A short GET READY! splash appears; pass the bar to the first clue giver. Press Start explicitly when everyone is ready. With sound on, each turn begins with a 3–2–1 beep; during the turn, beeps start at 10 seconds and repeat each second for the final five seconds, followed by a distinct time-up tone.
 3. The clue giver describes or acts the word. **OK or Start = correct (+1, green flash, next word); Back = skip (-1 by default, never below zero, red flash; optionally Free).** Only short presses count. Inputs wait for the new word to be displayed. Team names appear in their colors beside the scores; a dim team-colored bar drains behind **both** screens so everyone sees the time left.
 4. At time-up the secret disappears and a pass screen waits for the next team to press Start. Teams alternate for the configured number of rounds each. Rotate clue givers socially.
 5. The highest total wins; the winner's color flashes (ties cycle a rainbow). Outside active play, Back opens reset confirmation; OK confirms, Back cancels. **The timer keeps running during confirmation** so it cannot be used to gain extra thinking time. After reset, Back exits and clears the displays. Holding Back is the firmware's force-quit gesture.
@@ -31,7 +31,7 @@ npm run app:install -- --addr DEVICE_ADDRESS
 npm run app:run -- --addr DEVICE_ADDRESS
 ```
 
-The package is `dist/io.github.jessepeterman.wordgame.tgz`. The official CLI installs it; do not upload source files as a browser app. For the [official emulator](https://github.com/busy-app/busybar-emulator), use its displayed loopback address in place of DEVICE_ADDRESS. The game remains fully offline after installation. The catalog-compatible app id is `io.github.jessepeterman.wordgame`; uninstall any older development build if it is installed.
+The package is `dist/dev.technicallychallenged.game.tgz`. The official CLI installs it; do not upload source files as a browser app. For the [official emulator](https://github.com/busy-app/busybar-emulator), use its displayed loopback address in place of DEVICE_ADDRESS. The game remains fully offline after installation. The catalog app ID is `dev.technicallychallenged.game`; uninstall any older development build if it is installed.
 
 ## Local design gallery
 
@@ -52,4 +52,4 @@ Validated in the official firmware-WASM emulator (1.5.1, normal BUSY speed), wit
 
 MIT is explicitly selected for this original project; see [LICENSE](LICENSE). AI assisted implementation and original word selection. Individual ordinary words are not claimed as exclusive property. This is an independent game, not an official BUSY product.
 
-[Submission checklist and important terms](docs/SUBMISSION.md). Publishing this source repository is **not** contest entry. No catalog PR has been opened and no contest/legal acceptance has been made.
+[Catalog submission checklist and important terms](docs/SUBMISSION.md). Publishing this source repository alone is **not** a Catalog submission or contest entry.

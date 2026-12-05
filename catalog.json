@@ -1,6 +1,6 @@
 {
   "category": "games",
   "short_description": "Offline two-team word guessing with a private clue screen and timed turns.",
-  "description": "Family Word Game is an offline party game with 3,562 globally unique words in 14 categories, including a 391-word early-reader list. The clue giver describes or acts the secret word while teammates see the timer and scores; screens can be swapped. Choose a duration, rounds, word list, skip penalty and team colors, then play.",
+  "description": "Family Word Game is an offline two-team word guessing game with 3,562 unique words in 14 lists, including 391 words for young readers. One teammate sees the secret word; guessers see the timer and scores. Defaults: all words, 30-second turns, five rounds per team, a one-point skip penalty, sound on, red versus blue teams, and the secret word on the back display. Setup lets you change the duration (30, 45, 60 or 90 seconds), word list, skip rule (one point or free), word display, rounds per team (1, 2, 3, 5, 7 or 10), team colors and sound. Each turn starts with an audible 3-2-1. During play, short beeps start at 10 seconds and repeat every second for the final five seconds; a distinct tone plays at time-up. Start or OK marks a correct word for one point; Back skips a word and deducts one point by default, never below zero. Teams alternate turns, and the screens can swap roles. The app makes no external network requests and collects no personal data.",
   "changelog": "First release."
 }

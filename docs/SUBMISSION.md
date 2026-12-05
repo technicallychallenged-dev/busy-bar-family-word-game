@@ -1,4 +1,4 @@
-# Catalog / contest preparation — not submitted
+# BUSY Catalog / contest submission guide
 
 Verified against official rules updated November 13, 2026:
 
@@ -29,7 +29,7 @@ Sources:
 - [ ] Review AI-assisted code and word selection; confirm MIT licensing.
 - [ ] Play on hardware if available (official emulator testing is accepted).
 - [ ] Pin the final public 40-character commit in the manifest below.
-- [ ] Fork catalog; add ONLY applications/io.github.jessepeterman.wordgame/manifest.yml.
+- [ ] Fork catalog; add only applications/dev.technicallychallenged.game/manifest.yml.
 - [ ] Fill official PR template, including accurate AI disclosure and authorship; human decides legal/contest checkboxes.
 - [ ] Open PR before December 7 23:59 UTC; allow review time before December 10 publication cutoff.
 
@@ -44,10 +44,18 @@ sourcecode:
 category: games
 short_description: Offline two-team word guessing with a private clue screen and timed turns.
 description: |
-  Family Word Game is an offline party game with 3,562 globally unique words in 14 categories, including a 391-word early-reader list.
-  The clue giver describes or acts the secret word while teammates see the timer and
-  scores; screens can be swapped. Choose a duration, rounds, word list, skip penalty
-  and team colors, then play.
+  Family Word Game is an offline two-team word guessing game with 3,562 unique words
+  in 14 lists, including 391 words for young readers. One teammate sees the secret
+  word; guessers see the timer and scores. Defaults: all words, 30-second turns, five
+  rounds per team, a one-point skip penalty, sound on, red versus blue teams, and the
+  secret word on the back display. Setup lets you change the duration (30, 45, 60 or
+  90 seconds), word list, skip rule (one point or free), word display, rounds per team
+  (1, 2, 3, 5, 7 or 10), team colors and sound. Each turn starts with an audible
+  3-2-1. During play, short beeps start at 10 seconds and repeat every second for the
+  final five seconds; a distinct tone plays at time-up. Start or OK marks a correct
+  word for one point; Back skips a word and deducts one point by default, never below
+  zero. Teams alternate turns, and the screens can swap roles. The app makes no
+  external network requests and collects no personal data.
 controls:
   start: Start a match or turn; during play, mark the word correct.
   encoder: Rotate to change the selected setup option.
@@ -65,10 +73,12 @@ back_screenshots:
 Title: Add Family Word Game (Games)
 
 Native offline two-team word guessing for BUSY Bar. Clue giver sees the secret word;
-guessers see only the timer/scores (screens optionally swapped). 3,562 original curated
-words in 14 categories, including Young Kids, configurable duration and rounds, color team names, countdown,
-configurable Free/-1 Back skips (default -1), Start/OK correct, explicit handoff and
-protected reset.
+guessers see the timer and scores (screens optionally swapped). 3,562 curated words in
+14 categories, including 391 Young Kids words. Defaults: all words, 30-second turns,
+five rounds per team, -1 Back skips, sound on, red versus blue teams, and the word on
+the back display. Sound cues beep at 3-2-1, at 10 seconds, every second for the final
+five seconds, and with a distinct tone at time-up. Duration, rounds, word list, skip
+penalty, screen side, colors, and sound can be changed in setup.
 Verified with 36 Node tests and the official firmware-WASM emulator running firmware
 1.5.1. Screenshots are captured from the official emulator. AI assisted implementation,
 tests and word selection; original project licensed MIT. No personal data or external
