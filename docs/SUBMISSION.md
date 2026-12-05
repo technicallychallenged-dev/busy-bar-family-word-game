@@ -1,6 +1,6 @@
 # Catalog / contest preparation — not submitted
 
-Verified against official rules updated November 13, 2026:
+Reverified December 5, 2026 against the live official rules (last updated November 13, 2026):
 - Entry: November 13, 2026 00:00 UTC through **December 7, 2026 23:59 UTC**.
 - First catalog submission during that window, approved and published **by December 10, 2026**.
 - Winners announced **December 11, 2026** (December 10 is the publication cutoff, not results).
@@ -24,43 +24,25 @@ Sources:
 
 - [ ] Confirm age/residence/affiliation eligibility and employer/content rights.
 - [ ] Personally read and accept author and contest terms if desired.
-- [ ] Review AI-assisted code and word selection; confirm MIT licensing.
-- [ ] Play on hardware if available (official emulator testing is accepted).
-- [ ] Pin the final public 40-character commit in the manifest below.
-- [ ] Fork catalog; add ONLY applications/io.github.jessepeterman.relay/manifest.yml.
-- [ ] Fill official PR template, including accurate AI disclosure and authorship; human decides legal/contest checkboxes.
-- [ ] Open PR before December 7 23:59 UTC; allow review time before December 10 publication cutoff.
+- [ ] Review AI-generated implementation, tests, documentation, and word selection; verify disclosure and MIT rights.
+- [ ] Review existing official-emulator evidence; play on hardware if available (hardware is not required).
+- [ ] Review the pinned public source commit and prepared manifest.
+- [ ] Fork the Catalog and copy ONLY applications/io.github.jessepeterman.relay/manifest.yml into it.
+- [ ] Review the prepared official PR template; the human alone decides authorship, testing, legal and contest checkboxes.
+- [ ] Open the actual Catalog PR before December 7, 2026 23:59 UTC; allow review time before the December 10 publication cutoff.
 
-## Draft manifest (replace COMMIT_SHA before use)
+## Prepared artifacts and placement
 
+This app repository holds review copies, not an upstream Catalog submission:
 
-```yaml
-sourcecode:
-  type: git
-  location:
-    origin: https://github.com/jessepeterman/busy-bar-family-word-game.git
-    commit_sha: COMMIT_SHA
-category: games
-short_description: Offline two-team word guessing with a private clue screen and timed turns.
-description: |
-  Family Word Relay is an offline party game with 2,277 unique words in 13 categories.
-  The clue giver describes or acts the back-screen word while teammates see the
-  front timer and scores. Choose a duration and category, then play five rounds.
-changelog: Initial release with categorized words, fair timers and two-team scoring.
-screenshots:
-  - screenshots/play-front.png
-back_screenshots:
-  - screenshots/play-back.png
-```
+- `applications/io.github.jessepeterman.relay/manifest.yml`: ready manifest pinned to a real public source commit.
+- `docs/CATALOG_PR.md`: prepared Catalog PR body with declarations unchecked and AI disclosure awaiting human verification.
+- `docs/SUBMISSION_VERIFICATION.md`: exact source pin, upstream revision and validation evidence.
 
-## Draft PR text (no acceptance checked)
+The applications/ path mirrors the Catalog so that only the manifest needs copying into a separately reviewed Catalog fork. Do not copy app code, documentation, screenshots or a prebuilt package into that fork; screenshot paths resolve inside the pinned app repository.
 
-Title: Add Family Word Relay (Games)
+The source/copy commit is pushed first. A later preparation-only commit records its immutable SHA in the manifest and PR text, avoiding a self-referential commit pin. The pinned source includes the runnable app, assets, LICENSE, package-lock.json and current README/catalog copy. Preparation artifacts do not need to exist at that source SHA. If runnable source changes, rebuild, push and repin before submission.
 
-Native offline two-team word guessing for BUSY Bar. Clue giver sees the back;
-guessers see only front timer/scores. 2,277 original curated words, 13 categories,
-configurable duration, countdown, configurable Free/-1 Back skips (default -1), explicit handoff and protected reset.
-Tested with deterministic clock/RNG tests and official firmware-WASM emulator.
-AI assisted code and vocabulary; original project licensed MIT. No personal data
-or external network access. Attach the repository screenshot links and final SHA.
-Copy answers into the current official PR template; leave legal choices to the human.
+The original GitHub v1.0.0 release is unchanged. This is the first proposed Catalog publication, not an update to an existing Catalog listing; no new release or version bump is required for this preparation.
+
+No upstream Catalog PR has been opened, no contest entry made, and no legal or authorship declarations accepted by this preparation.

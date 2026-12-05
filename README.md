@@ -13,11 +13,11 @@ An offline, native JavaScript party game for BUSY Bar: two teams, 3,000 unique f
 
 On launch, a quiet two-second pixel reveal spells **FAMILY → WORDS** on both screens, then opens setup. Inputs during the intro are ignored; no turn time is used. It does not repeat between turns or on reset.
 
-1. Setup: turn the wheel to select 30 (default), 45, 60, or 90 seconds. OK switches between time, category and skip penalty; wheel selects the value. Skip penalty defaults to -1; choose Free for no penalty. Start creates a match. Back exits from setup.
+1. Setup: turn the wheel to select 30 (default), 45, 60, or 90 seconds. OK switches between time, category and skip penalty; wheel selects the value. Mixed (default) draws from all 13 categories; a named category uses only its own words. Skip penalty defaults to -1; choose Free for no penalty. Start creates a match. Back exits from setup.
 2. Pass the bar to Team 1's clue giver. Press Start explicitly when everyone is ready. A three-second countdown precedes each turn.
 3. The clue giver describes or acts the back-screen word. **OK = correct (+1); Back = skip (-1 by default, never below zero; optionally Free).** Start does not skip. Only short presses count. Inputs wait for the new word to be displayed.
 4. At time-up the secret disappears and a pass screen waits for the next team to press Start. Alternate teams for five rounds each (ten turns total). Rotate clue givers socially.
-5. At the final buzzer the secret clears, both screens show a brief falling-confetti celebration (1.6 seconds), then the front keeps **TEAM N WINS** or **TIE GAME!** and the final scores until reset. Celebration inputs cannot change scores. Outside active play, Back opens reset confirmation; OK confirms, Back cancels. **The timer keeps running during confirmation** so it cannot be used to gain extra thinking time. After reset, Back exits. Holding Back is the firmware's force-quit gesture.
+5. At the final buzzer the secret clears, both screens show a brief falling-confetti celebration (1.6 seconds), then the front keeps **TEAM N WINS** or **TIE GAME!** and the final scores until reset. Celebration inputs cannot change scores. During ready/handoff, countdown, or static results, Back opens reset confirmation; OK confirms and returns to setup, Back cancels. During active play, Back skips instead. **Countdown and turn deadlines keep advancing during confirmation**; a countdown can enter play or expire while the prompt is open, with scoring blocked until dismissal. Reset clears the match but retains duration, category, skip penalty, and selected setup field. In setup, Back exits. Holding Back is the firmware's force-quit gesture.
 
 ## Build and install
 
@@ -59,6 +59,6 @@ Validated in the official firmware-WASM emulator (1.5.1, normal BUSY speed), wit
 
 ## License and contest
 
-MIT is explicitly selected for this original project; see [LICENSE](LICENSE). AI assisted implementation and original word selection. Individual ordinary words are not claimed as exclusive property. This is an independent game, not an official BUSY product.
+MIT is explicitly selected for this original project; see [LICENSE](LICENSE). AI generated implementation, tests, documentation, and vocabulary with human direction. The human submitter must verify the full AI disclosure and rights before submission. Individual ordinary words are not claimed as exclusive property. This is an independent game, not an official BUSY product.
 
 [Submission checklist and important terms](docs/SUBMISSION.md). Publishing this source repository is **not** contest entry. No catalog PR has been opened and no contest/legal acceptance has been made.
