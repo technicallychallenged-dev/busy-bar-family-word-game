@@ -1,6 +1,7 @@
 # Catalog / contest preparation — not submitted
 
 Verified against official rules updated November 13, 2026:
+
 - Entry: November 13, 2026 00:00 UTC through **December 7, 2026 23:59 UTC**.
 - First catalog submission during that window, approved and published **by December 10, 2026**.
 - Winners announced **December 11, 2026** (December 10 is the publication cutoff, not results).
@@ -13,6 +14,7 @@ Catalog requires an open-source license, a permanently public source repository 
 You retain ownership. Contest entry additionally grants broad worldwide, royalty-free, perpetual, irrevocable, transferable and sublicensable rights over the entry and materials for evaluation, catalog operation and marketing; publicity permissions cover name/username/voice/image as included. Moral rights are waived where lawful. Entries are nonconfidential. Rules include third-party-claim compensation, tax obligations, claim deadlines and New York governing law. Read the complete terms, not only this summary.
 
 Sources:
+
 - https://busy.app/pages/terms-of-js-apps-contest
 - https://github.com/busy-app/busy-apps-catalog/blob/main/TERMS.md
 - https://github.com/busy-app/busy-apps-catalog/blob/main/CONTRIBUTING.md
@@ -32,7 +34,6 @@ Sources:
 - [ ] Open PR before December 7 23:59 UTC; allow review time before December 10 publication cutoff.
 
 ## Draft manifest (replace COMMIT_SHA before use)
-
 
 ```yaml
 sourcecode:

@@ -21,7 +21,6 @@ An offline, native JavaScript party game for BUSY Bar: two teams, 3,562 unique w
 
 Requires Node.js 24 and BUSY Bar firmware **1.4.1 or newer** (API 27.15.0). No browser or Node runtime is needed on the bar. Node 26 is not supported by the official build tools.
 
-
 ```sh
 nvm use
 npm ci
