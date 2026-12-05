@@ -1,3 +1,35 @@
+# Fresh native captures — 2026-12-05
+
+- Built and installed PR source **5e9bdb0dd632c574850875ebdfee4dbe20593379** on December 5, 2026 (19:37–19:40 UTC). Runtime source and lockfile are unchanged from the prior source pin 711f29880df3635f500343020351d61cd482972b: same native code, genuinely new emulator runs/captures. Subsequent commits change only capture tooling, screenshots and documentation/metadata.
+- Node **24.17.0**, locked official **@busy-app/cli 0.6.0**; npm ci, **30/30 tests** and native build passed. Installed development archive SHA-256: **9f2ff993a52cc60c60bacbfd394151317a620152bf1c9feccf3f18c20a056c0d** (not the immutable v1.0.0 release).
+- Official busy-app/busybar-emulator **v0.1.0-beta.8**, source **dc97750700d5a8921d7b34a598b786bbd9381139**; firmware **1.5.1 / 2847aa03**, API **27.16.0**. Fresh isolated loopback server, normal BUSY speed, default **131,056-byte available heap**, no fast mode or heap increase. The old temporary checkout had been emptied; a fresh clone of the same official pin restored the documented source-run alternative.
+- Ran the actual installed native package through **three complete matches / 30 turns**, winner and tie, reset after each match, and setup exit. Peak heap **115,096 bytes**; final running app was null. Evidence: [full native run log](evidence/emulator-20261205.log).
+- Both harnesses send normal supported HTTP input events (Start, OK, Back); the stress harness also sends harmless Up inputs. Only emulator wall-clock time is advanced through countdown/turn waits using the documented time API. No game-state injection, replacement renderer, browser concepts, synthetic redraw, or generated imagery.
+- Captures are raw GET /api/screen?display=0/1 frames encoded using the pinned emulator's own capture/png.mjs. Original sizes **72×16 front / 160×80 back** are retained. Fresh opening captures can be byte-identical to previous captures because the deterministic native scene is unchanged.
+- README/Catalog show complete **WORDS** opening, live gameplay and persistent winner results; setup, handoff, tie and celebration captures are supplementary. The partial FAMILY reveal is not selected for the showcase. Images were visually inspected from permitted workspace copies: readable nonblank screens, private clue only on back, no secret word on front, handoff clears clue, results persist.
+- A separate focused run captures three correct answers before a default-penalty skip and the resulting gameplay frame, then handoff/reset/exit. Visual inspection confirms Team 1 **3 → 2**, Team 2 stays 0; the final gameplay clue is **SCORE** on the back only. See score-before-skip-front.png and play-front.png for the score transition. This avoids treating rapid-input stress counts as guaranteed scored answers: undisplayed-word input locks remain active.
+- Latest upstream Catalog schema at **d4fbe5740c12ad95ac48b26e15262415c1298002** permits 1–10 front shots and up to 10 optional back shots. Manifest selects three of each. Official manifest validator: **12 checks pass**; native package validator: **pass, no findings**. PNG structure/dimensions and public source-pin bytes are checked separately in submission verification.
+- No hardware access, gameplay redesign, dependency/version/release change, upstream submission, or legal checkbox acceptance.
+
+## Reproduce the captures
+
+Use Node 24 and a checkout of the official emulator at the exact pin above. In the emulator checkout:
+
+	node packages/server/index.mjs --port 18640 --data /tmp/fwr-capture-data --firmware 1.5.1
+
+In this app checkout, with EMULATOR_SOURCE set to that checkout's absolute path:
+
+	npm ci
+	npm test
+	npm run build
+	npm run app:install -- --addr 127.0.0.1:18640
+	node scripts/verify-emulator.mjs
+	node scripts/capture-gameplay.mjs
+
+Run the harnesses sequentially, never concurrently. Both default to loopback port 18640; EMULATOR_URL can select another loopback port. Word choices and exact timer frames vary naturally.
+
+## Historical verification
+
 # Verification — 2026-12-02
 
 Recovery rechecked the interrupted working tree against remote main (4ec8fdb); none of these changes had been committed or pushed. Node 24.17.0 tests and build passed again. The recovered completed emulator stress log covers three full matches (30 turns), winner/tie, resets and clean setup exit: peak 115,096 bytes within the unchanged 131,056-byte available heap. Fresh recovery run on 2026-12-02 also completed all three matches, resets and clean exit successfully, with the same 115,096-byte peak (about 112.4 KiB).

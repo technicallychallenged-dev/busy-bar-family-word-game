@@ -6,8 +6,17 @@ An offline, native JavaScript party game for BUSY Bar: two teams, 3,000 unique f
 
 **Back = clue giver's secret word. Front = teammates' timer and both scores.** Keep the back hidden from guessers. Nothing is sent to the internet; no accounts, analytics, or personal data.
 
-![Front display captured in official emulator](screenshots/play-front.png)
-![Clue giver display captured in official emulator](screenshots/play-back.png)
+## Native emulator screenshots
+
+Fresh captures on December 5, 2026 from the latest PR native build in the official BUSY Bar firmware-WASM emulator (1.5.1), not browser gallery concepts. Front images are 72×16; back images are 160×80. [Capture provenance and reproduction](docs/VERIFICATION.md#fresh-native-captures--2026-12-05).
+
+| Scene | Front — teammates | Back — clue giver |
+| --- | --- | --- |
+| Opening reveal: WORDS | ![Opening WORDS on front](screenshots/opening-words-front.png) | ![Opening WORDS on back](screenshots/opening-words-back.png) |
+| Gameplay: timer, scores and private clue | ![Gameplay timer and scores; no secret word](screenshots/play-front.png) | ![Private gameplay clue](screenshots/play-back.png) |
+| Match result after ten turns | ![Winning team and final scores](screenshots/winner-result-front.png) | ![Winner and reset instructions](screenshots/winner-result-back.png) |
+
+The clue appears **only on the back** during gameplay. Captures use normal input events; only the emulator wall clock is advanced to shorten waiting through complete matches.
 
 ## Play
 
