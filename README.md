@@ -34,6 +34,10 @@ npm run app:run -- --addr DEVICE_ADDRESS
 
 The package is `dist/io.github.jessepeterman.wordgame.tgz`. The official CLI installs it; do not upload source files as a browser app. For the [official emulator](https://github.com/busy-app/busybar-emulator), use its displayed loopback address in place of DEVICE_ADDRESS. The game remains fully offline after installation. The catalog-compatible app id is `io.github.jessepeterman.wordgame`; uninstall any older development build if it is installed.
 
+## Local design gallery
+
+Three interactive layout concepts are available in [`gallery/`](gallery/README.md): Quiet referee, Split scoreboard, and Spotlight stage. They compare both display sizes across seven scenes and allow adjustment of color, lettering, and placement. The browser gallery is a prototype; it does not change the native app. Run `node gallery/server.mjs` from the repository root and follow the gallery README for local or LAN access.
+
 ## Architecture and limits
 
 - `src/game.js`: deterministic state machine and Fisher–Yates shuffle bag; injectable clock/RNG. No repeated word until the selected pool is exhausted, including across turns.
@@ -43,7 +47,7 @@ The package is `dist/io.github.jessepeterman.wordgame.tgz`. The official CLI ins
 
 Timing uses absolute deadlines, not callback counts. Late input is rejected. A detected backwards wall-clock change expires the turn conservatively; a forward jump can end it early. Avoid changing the device clock during a match. Display/API failures can temporarily leave stale pixels, but no undisplayed word is scoreable. Team colors render on the RGB front display; the monochrome back shows color names as text. Each team gets the configured number of turns; skip penalty is configurable before the match.
 
-Validated in the official firmware-WASM emulator (1.5.1, normal BUSY speed), with native input and display captures above. Physical-device testing is also recommended.
+Validated in the official firmware-WASM emulator (1.5.1, normal BUSY speed), with native input and display captures above. The gallery is a separate browser prototype; see its README for its scope and limitations. Physical-device testing is also recommended.
 
 ## License and contest
 
