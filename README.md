@@ -1,6 +1,6 @@
 # Family Word Game
 
-[Source repository](https://github.com/jessepeterman/busy-bar-family-word-game)
+[Source repository](https://github.com/technicallychallenged-dev/busy-bar-family-word-game)
 
 An offline, native JavaScript party game for BUSY Bar: two teams, 3,562 unique words across 14 categories, including a 391-word early-reader list, and a race against the clock. Describe the word without saying it, or act it out!
 

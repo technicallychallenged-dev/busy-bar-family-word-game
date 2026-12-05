@@ -33,13 +33,13 @@ Sources:
 - [ ] Fill official PR template, including accurate AI disclosure and authorship; human decides legal/contest checkboxes.
 - [ ] Open PR before December 7 23:59 UTC; allow review time before December 10 publication cutoff.
 
-## Draft manifest (replace COMMIT_SHA before use)
+## Draft manifest (replace `COMMIT_SHA` after the final source change)
 
 ```yaml
 sourcecode:
   type: git
   location:
-    origin: https://github.com/jessepeterman/busy-bar-family-word-game.git
+    origin: https://github.com/technicallychallenged-dev/busy-bar-family-word-game.git
     commit_sha: COMMIT_SHA
 category: games
 short_description: Offline two-team word guessing with a private clue screen and timed turns.
@@ -48,6 +48,11 @@ description: |
   The clue giver describes or acts the secret word while teammates see the timer and
   scores; screens can be swapped. Choose a duration, rounds, word list, skip penalty
   and team colors, then play.
+controls:
+  start: Start a match or turn; during play, mark the word correct.
+  encoder: Rotate to change the selected setup option.
+  ok: Select the next setup option or mark the word correct.
+  back: Skip a word or open/cancel reset; hold Back to quit.
 changelog: First release.
 screenshots:
   - screenshots/play-front.png
@@ -55,7 +60,7 @@ back_screenshots:
   - screenshots/play-back.png
 ```
 
-## Draft PR text (no acceptance checked)
+## Draft PR text (complete the human checkboxes in GitHub)
 
 Title: Add Family Word Game (Games)
 
@@ -64,7 +69,10 @@ guessers see only the timer/scores (screens optionally swapped). 3,562 original 
 words in 14 categories, including Young Kids, configurable duration and rounds, color team names, countdown,
 configurable Free/-1 Back skips (default -1), Start/OK correct, explicit handoff and
 protected reset.
-Tested with 33 Node tests and the official firmware-WASM emulator.
-AI assisted code and vocabulary; original project licensed MIT. No personal data
-or external network access. Attach the repository screenshot links and final SHA.
-Copy answers into the current official PR template; leave legal choices to the human.
+Verified with 36 Node tests and the official firmware-WASM emulator running firmware
+1.5.1. Screenshots are captured from the official emulator. AI assisted implementation,
+tests and word selection; original project licensed MIT. No personal data or external
+network access. Source commit: `<final 40-character SHA>`.
+
+Select the accurate AI-use option in the current template. The entrant must personally
+decide whether to check the author-terms and contest-terms boxes.
