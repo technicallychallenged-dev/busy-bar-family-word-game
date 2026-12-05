@@ -1,0 +1,24 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/jessepeterman/busy-bar-family-word-game.git
+    commit_sha: 711f29880df3635f500343020351d61cd482972b
+category: games
+short_description: Offline two-team word guessing with a private clue screen and timed turns.
+description: |
+  Family Word Relay is an offline two-team party game with 3,000 unique words in 13 categories. Describe or act the private back-screen word while teammates see the front timer and scores. Mixed uses all categories. Choose 30, 45, 60, or 90 seconds and Free or -1 skips (default -1), then alternate for five turns per team, with a three-second countdown and explicit handoff.
+  A two-second opening reveal and brief final confetti frame the match.
+  Back skips during play, opens reset confirmation at handoff/countdown/static results, cancels an open prompt, and exits setup. Animation inputs are ignored.
+  Reset returns to setup while preserving chosen settings. Countdown and turn deadlines
+  continue during confirmation. No accounts, analytics, or external network access.
+controls:
+  start: Create a match from setup; start each ready turn with a three-second countdown. Does not skip.
+  encoder: In setup, turn the wheel to change the selected duration, category, or skip penalty.
+  ok: In setup, cycle settings. During play, score a correct word (+1). Confirm a requested reset.
+  back: Short press skips in play, requests or cancels reset outside play, or exits setup. Hold for firmware force-quit.
+changelog: |
+  First Catalog publication: 3,000 words, 13 categories, configurable timed turns and skip penalties, private clues, two-team scoring, opening reveal and final confetti.
+screenshots:
+  - screenshots/play-front.png
+back_screenshots:
+  - screenshots/play-back.png
