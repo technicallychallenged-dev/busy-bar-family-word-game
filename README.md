@@ -2,7 +2,7 @@
 
 [Source repository](https://github.com/technicallychallenged-dev/busy-bar-family-word-game)
 
-An offline, native JavaScript party game for BUSY Bar: two teams, 3,562 unique words across 14 categories, including a 391-word early-reader list, and a race against the clock. Describe the word without saying it, or act it out!
+An offline, native JavaScript party game for BUSY Bar: two teams, 3,515 unique words across 14 categories, including a 391-word early-reader list, and a race against the clock. Describe the word without saying it, or act it out!
 
 **By default, Back = clue giver's secret word. Front = teammates' timer and both scores.** Keep the word side hidden from guessers. The screens can be swapped in setup: then the front shows the word and the big back screen shows the countdown clock. Nothing is sent to the internet; no accounts, analytics, or personal data.
 

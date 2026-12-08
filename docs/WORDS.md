@@ -14,13 +14,13 @@ The ES module [src/words.js](../src/words.js) exports `WORDS`, an object of spac
 
 Assertions verify 14 categories, at least 3,000 entries, global uniqueness, and `/^[a-z]{1,12}$/` for every entry.
 
-- animals: 184
+- animals: 174
 - small_creatures: 190
 - nature: 152
 - weather_space: 168
-- food: 216
+- food: 199
 - home: 225
-- clothing: 171
+- clothing: 151
 - actions: 483
 - places_travel: 239
 - sports_games: 189
@@ -29,4 +29,4 @@ Assertions verify 14 categories, at least 3,000 entries, global uniqueness, and 
 - qualities: 418
 - young_kids: 391
 
-Total: 3,562 globally unique words in 14 categories.
+Total: 3,515 globally unique words in 14 categories.

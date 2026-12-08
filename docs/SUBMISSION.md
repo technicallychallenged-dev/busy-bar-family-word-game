@@ -44,18 +44,20 @@ sourcecode:
 category: games
 short_description: Offline two-team word guessing with a private clue screen and timed turns.
 description: |
-  Family Word Game is an offline two-team word guessing game with 3,562 unique words
+  Family Word Game is an offline two-team word guessing game with 3,515 unique words
   in 14 lists, including 391 words for young readers. One teammate sees the secret
-  word; guessers see the timer and scores. Defaults: all words, 30-second turns, five
-  rounds per team, a one-point skip penalty, sound on, red versus blue teams, and the
-  secret word on the back display. Setup lets you change the duration (30, 45, 60 or
+  word; guessers see the timer and scores. On launch, the app opens to setup. Turn the
+  wheel to change the selected option, press OK to move to the next option, and press
+  Start to begin. Defaults: all words, 30-second turns, five rounds per team, a
+  one-point skip penalty, sound on, red versus blue teams, and the secret word on the
+  back display. Setup lets you change the duration (30, 45, 60 or
   90 seconds), word list, skip rule (one point or free), word display, rounds per team
   (1, 2, 3, 5, 7 or 10), team colors and sound. Each turn starts with an audible
   3-2-1. During play, short beeps start at 10 seconds and repeat every second for the
   final five seconds; a distinct tone plays at time-up. Start or OK marks a correct
   word for one point; Back skips a word and deducts one point by default, never below
-  zero. Teams alternate turns, and the screens can swap roles. The app makes no
-  external network requests and collects no personal data.
+  zero. Teams alternate turns, and the screens can swap roles. The game does not use
+  the status light, make external network requests, or collect personal data.
 controls:
   start: Start a match or turn; during play, mark the word correct.
   encoder: Rotate to change the selected setup option.
@@ -73,7 +75,7 @@ back_screenshots:
 Title: Add Family Word Game (Games)
 
 Native offline two-team word guessing for BUSY Bar. Clue giver sees the secret word;
-guessers see the timer and scores (screens optionally swapped). 3,562 curated words in
+guessers see the timer and scores (screens optionally swapped). 3,515 curated words in
 14 categories, including 391 Young Kids words. Defaults: all words, 30-second turns,
 five rounds per team, -1 Back skips, sound on, red versus blue teams, and the word on
 the back display. Sound cues beep at 3-2-1, at 10 seconds, every second for the final
